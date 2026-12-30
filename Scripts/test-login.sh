@@ -1,4 +1,5 @@
 #!/bin/bash
+# SkyPhone 中文版：校验界面中的简体中文提示。
 set -eu
 cd "$(dirname "$0")/.."
 tmp=$(mktemp -d)
@@ -488,15 +489,15 @@ final class AvailabilityStub: URLProtocol, @unchecked Sendable {
 
         let errorResponse = #"{"error":{"message":"Forbidden"}}"#
         let failures: [(Int, String, String)] = [
-            (403, errorResponse, "ChatGPT declined this session (HTTP 403)."),
-            (403, #"{"detail":"Forbidden"}"#, "ChatGPT declined this session (HTTP 403)."),
-            (403, "<html>Forbidden</html>", "ChatGPT couldn’t verify this connection (HTTP 403)."),
-            (401, errorResponse, "SkyPhone couldn’t verify your ChatGPT sign-in."),
-            (429, #"{"error":{"code":"insufficient_quota","type":"rate_limit_error"}}"#, "ChatGPT reported a usage limit."),
-            (429, #"{"error":{"code":"rate_limit_exceeded"}}"#, "ChatGPT is rate limiting session starts."),
-            (429, errorResponse, "ChatGPT is rate limiting session starts."),
-            (503, errorResponse, "SkyPhone couldn’t start the session (HTTP 503)."),
-            (200, "invalid JSON", "SkyPhone couldn’t start the session (HTTP 200)."),
+            (403, errorResponse, "ChatGPT 拒绝了本次会话（HTTP 403）。"),
+            (403, #"{"detail":"Forbidden"}"#, "ChatGPT 拒绝了本次会话（HTTP 403）。"),
+            (403, "<html>Forbidden</html>", "ChatGPT 无法验证此连接（HTTP 403）。"),
+            (401, errorResponse, "无法验证 ChatGPT 登录。"),
+            (429, #"{"error":{"code":"insufficient_quota","type":"rate_limit_error"}}"#, "已达到 ChatGPT 用量上限，请稍后再试。"),
+            (429, #"{"error":{"code":"rate_limit_exceeded"}}"#, "ChatGPT 限制了新会话的启动频率，请稍后再试。"),
+            (429, errorResponse, "ChatGPT 限制了新会话的启动频率，请稍后再试。"),
+            (503, errorResponse, "无法启动会话（HTTP 503），请稍后再试。"),
+            (200, "invalid JSON", "无法启动会话（HTTP 200），请稍后再试。"),
         ]
         for (status, body, message) in failures {
             do {

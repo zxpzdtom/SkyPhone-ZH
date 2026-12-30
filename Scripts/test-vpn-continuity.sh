@@ -1,4 +1,5 @@
 #!/bin/bash
+# SkyPhone 中文版：校验界面中的简体中文提示。
 set -euo pipefail
 cd "$(dirname "$0")/.."
 tmp=$(mktemp -d)
@@ -109,7 +110,7 @@ enum SkyPhoneAnalytics { static func tapCheck(_ outcome: String) {} }
             precondition(f.passed == (missing < 3))
             precondition(f.recovery == (missing < 3 ? .none : .verification))
             precondition(f.submitted == (missing < 3 ? 1 : 0))
-            if missing == 3 { precondition(f.status.contains("No tap was sent")) }
+            if missing == 3 { precondition(f.status.contains("尚未点击")) }
         }
         let changed = Fixture()
         changed.misses = 1
@@ -170,7 +171,7 @@ final class Home {
     var phoneIssue: Int?
     var action: (() -> Void)?
     func Button(_ label: String, action: @escaping () -> Void) {
-        precondition(label == "Test phone control")
+        precondition(label == "测试手机控制")
         self.action = action
     }
 SWIFT
@@ -187,21 +188,21 @@ func expectOffer(_ expected: Bool) {
     home.render()
     precondition((home.action != nil) == expected && !home.localTest)
 }
-precondition(home.title == "Start sharing" && !home.resume)
+precondition(home.title == "开始共享" && !home.resume)
 home.returning = false
-precondition(home.title == "Set up phone control")
+precondition(home.title == "设置手机控制")
 home.returning = true
 home.phoneReady = true
 for issue in [DiscoveryIssue.verificationFailed, .verificationRejected, .vpnDisconnected] {
     let reason = PhoneSetupRecovery(issue:issue)!
     home.recovery = PhoneSetupRecovery(rawValue:reason.rawValue)!
-    precondition(home.title == "Resume setup" && home.resume)
+    precondition(home.title == "继续设置" && home.resume)
     expectOffer(issue == .verificationFailed)
     home.skydiveAccessDenied = true
-    precondition(home.title == "Check access again" && !home.resume)
+    precondition(home.title == "重新检查权限" && !home.resume)
     expectOffer(false)
     home.showSessionHelp = true
-    precondition(home.title == "Troubleshoot session" && !home.resume)
+    precondition(home.title == "排查会话问题" && !home.resume)
     home.showSessionHelp = false
     home.skydiveAccessDenied = false
     home.showVPNWarning = true
@@ -214,7 +215,7 @@ precondition(PhoneSetupRecovery(issue:.vpnDisconnected) == .vpn)
 precondition(PhoneSetupRecovery(issue:.localNetworkDenied) == nil)
 home.phoneReady = false
 home.recovery = .none
-precondition(home.title == "Start sharing" && !home.resume)
+precondition(home.title == "开始共享" && !home.resume)
 expectOffer(false)
 home.message = "SkyPhone couldn’t read your screen."
 expectOffer(true)
@@ -255,9 +256,9 @@ cat >> "$tmp/guidance.swift" <<'SWIFT'
 let issues: [DiscoveryIssue] = [.verificationFailed, .verificationRejected, .noResponse,
                                 .localNetworkDenied, .browserStopped, .vpnDisconnected]
 for issue in issues {
-    precondition(issue.phoneTestGuidance.contains("pair again") == (issue == .verificationRejected))
+    precondition(issue.phoneTestGuidance.contains("重新配对") == (issue == .verificationRejected))
 }
 precondition(DiscoveryIssue.verificationFailed.phoneTestGuidance.contains("Wi-Fi"))
-precondition(DiscoveryIssue.localNetworkDenied.phoneTestGuidance.contains("Local Network"))
+precondition(DiscoveryIssue.localNetworkDenied.phoneTestGuidance.contains("本地网络"))
 SWIFT
 swift "$tmp/guidance.swift"

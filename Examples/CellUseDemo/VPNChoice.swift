@@ -1,3 +1,4 @@
+// SkyPhone 中文版：修改界面文字与本机提示。
 import SwiftUI
 
 /// One request per visible screen. Dismissal, backgrounding and caller
@@ -127,36 +128,36 @@ private struct VPNRecoveryScreen: View {
             VStack(spacing: 20) {
                 Image(systemName: conflict ? "network.slash" : "checkmark.circle.fill")
                     .font(.system(size: 44)).foregroundStyle(.tint).accessibilityHidden(true)
-                Text(conflict ? "Can’t reach ChatGPT" : "ChatGPT is reachable again")
+                Text(conflict ? "无法连接 ChatGPT" : "已恢复与 ChatGPT 的连接")
                     .font(.title.bold()).multilineTextAlignment(.center).accessibilityAddTraits(.isHeader)
                 if conflict {
-                    Text("ChatGPT worked before SkyPhone connected. Try another network and check again.")
+                    Text("连接 SkyPhone 前可以访问 ChatGPT，请切换网络后再检查。")
                         .multilineTextAlignment(.center)
                     Button { model.checkVPNReachability() } label: {
-                        Text(model.checkingVPN ? "Checking…" : "Check again")
+                        Text(model.checkingVPN ? "正在检查…" : "重新检查")
                             .frame(maxWidth: .infinity, minHeight: 36)
                     }.buttonStyle(.borderedProminent).disabled(model.checkingVPN)
                     VStack(alignment: .leading, spacing: 12) {
-                        Text("Need your usual VPN?").font(.headline)
-                        Text("Disconnect SkyPhone, reconnect your VPN in its app, then come back and try again.")
+                        Text("需要保留原来的 VPN？").font(.headline)
+                        Text("请先断开 SkyPhone 的 VPN，在原应用重连常用 VPN 后返回重试。")
                         VPNRecoveryActions(model: model, showCheckAgain: false) { finish(.disconnect) }
-                        DisclosureGroup("How to use your own VPN") {
+                        DisclosureGroup("如何使用自己的 VPN") {
                             VPNProviderHelp().padding(.top, 12)
                         }
                     }.padding(18).background(.background, in: RoundedRectangle(cornerRadius: 20))
-                    Button("Continue anyway") { finish(.proceed) }
+                    Button("仍要继续") { finish(.proceed) }
                         .disabled(model.checkingVPN).frame(minHeight: 44)
                 } else {
-                    Button("Continue") { finish(.proceed) }
+                    Button("继续") { finish(.proceed) }
                         .buttonStyle(.borderedProminent).controlSize(.large)
                 }
             }.padding(24).frame(maxWidth: .infinity)
         }
         .background(Color(uiColor: .systemGroupedBackground))
-        .navigationTitle("Connection").navigationBarTitleDisplayMode(.inline)
+        .navigationTitle("连接").navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
-                Button("Cancel", role: .cancel) { finish(.cancel) }
+                Button("取消", role: .cancel) { finish(.cancel) }
             }
         }
     }
@@ -165,18 +166,18 @@ private struct VPNRecoveryScreen: View {
 private struct VPNProviderHelp: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("SkyPhone can use your VPN if it routes 10.7.0.1 back to this iPhone. Reconnect your VPN after making changes, then try again in SkyPhone.")
-            Text("Shadowrocket").font(.headline)
-            Text("In Settings → Misc, turn on Include Routes 10.7.0.1/32 if available.")
-            Text("No switch? Keep your VPN for internet access. Try a network where ChatGPT works without it, or ask your VPN provider about loopback support.")
+            Text("若 VPN 能将 10.7.0.1 路由回这台 iPhone，SkyPhone 就能使用它。更改后请重连 VPN，再回到 SkyPhone 重试。")
+            Text("小火箭（Shadowrocket）").font(.headline)
+            Text("在小火箭「设置 → 其它」中开启「包含路由 10.7.0.1/32」，再断开并重新连接。")
+            Text("找不到开关时，请先保留原有 VPN。实测 2.2.93 有此开关。请勿改动「排除路由」。")
                 .accessibilityIdentifier("vpnMissingRouteHelp")
-            Text("Custom profiles").font(.headline)
-            Text("Only edit a profile you manage. Support varies by app and version.")
-            Text("In sing-box 1.12 or later, add this to the tun inbound.")
+            Text("自定义配置").font(.headline)
+            Text("只编辑自己管理的配置。支持情况因应用和版本而异。")
+            Text("在 sing-box 1.12 或更高版本中，将下列内容加到 tun 入站配置。")
             Text(verbatim: #""loopback_address": ["10.7.0.1"]"#).font(.footnote.monospaced()).textSelection(.enabled)
-            Text("In Clash Mi or other compatible mihomo apps, add this under tun.")
+            Text("在 Clash Mi 或其他兼容 mihomo 的应用中，将下列内容加到 tun 下。")
             Text(verbatim: "loopback-address: [10.7.0.1]").font(.footnote.monospaced()).textSelection(.enabled)
-            Text("In Surge, check with your provider for loopback support. Older reflect rules no longer work on recent versions.")
+            Text("使用 Surge 时请向服务商确认是否支持回环。近期版本已不支持旧的 reflect 规则。")
         }
     }
 }
@@ -188,14 +189,14 @@ struct DownloadConnectionCheck: View {
     var body: some View {
         VStack(spacing: 4) {
             if checking {
-                ProgressView("Checking download connection…")
+                ProgressView("正在检查下载连接…")
                     .frame(minHeight: 44)
             } else {
-                Button("Check download connection") { checking = true }
+                Button("检查下载连接") { checking = true }
                     .frame(minHeight: 44)
                     .accessibilityIdentifier("checkDownloadConnection")
                 if let reachable {
-                    Label(reachable ? "Download server reached." : "Can’t reach a download server. Try another network or VPN.",
+                    Label(reachable ? "已连接下载服务器。" : "无法连接下载服务器，请切换网络或 VPN。",
                           systemImage: reachable ? "checkmark.circle" : "exclamationmark.circle")
                         .font(.subheadline)
                         .fixedSize(horizontal: false, vertical: true)
@@ -228,28 +229,28 @@ private struct VPNConflictScreen: View {
             VStack(spacing: 20) {
                 if showingHelp {
                     VStack(alignment: .leading, spacing: 16) {
-                        Button("Back") { showingHelp = false }
+                        Button("返回") { showingHelp = false }
                             .accessibilityIdentifier("vpnChoiceBack")
                             .frame(minHeight: 44)
-                        Text("Using your own VPN")
+                        Text("使用自己的 VPN")
                             .font(.title2.bold()).accessibilityAddTraits(.isHeader)
-                        Text("SkyPhone couldn’t reach this device through your current VPN. If you need it for work or ChatGPT, tap Cancel to keep it connected.")
+                        Text("无法通过当前 VPN 连接此设备。若工作或 ChatGPT 需要当前 VPN，请点「取消」保留连接。")
                         if needsFiles {
-                            Text("SkyPhone downloads up to 21 MB of setup files from GitHub or jsDelivr before changing your VPN.")
+                            Text("切换 VPN 前会从 GitHub 或 jsDelivr 下载最多 21 MB 的设置文件。")
                                 .font(.subheadline).foregroundStyle(.secondary)
                             DownloadConnectionCheck()
                         }
                         VPNProviderHelp()
-                        Link("Shadowrocket on the App Store", destination: URL(string: "https://apps.apple.com/app/id932747118")!)
+                        Link("在 App Store 查看小火箭", destination: URL(string: "https://apps.apple.com/app/id932747118")!)
                             .frame(minHeight: 44)
                             .accessibilityIdentifier("vpnShadowrocketStore")
-                        Text("Optional paid app. Proxy service sold separately.")
+                        Text("可选的付费应用，代理服务另购。")
                             .font(.subheadline).foregroundStyle(.secondary)
-                        Text("Only need a proxy for ChatGPT?").font(.headline)
-                        Text("If phone control works but ChatGPT can’t connect, you can use your own Trojan server (TCP over TLS). In SkyPhone, open Settings → Advanced → Automatic proxy. It’s off by default.")
-                        Text("This covers account requests and session setup. Browser sign-in and voice use their usual connections. You still need a working local route for phone control.")
+                        Text("只需要为 ChatGPT 配置代理？").font(.headline)
+                        Text("若手机控制正常但无法连接 ChatGPT，可使用自己的 Trojan 服务器（TCP over TLS）。打开「设置 → 高级 → 自动代理」，此功能默认关闭。")
+                        Text("代理仅用于账号请求和建立会话，浏览器登录和语音仍走原来的连接。手机控制仍需可用的本机路由。")
                             .font(.subheadline).foregroundStyle(.secondary)
-                        Link("VPN setup and tested configurations", destination: URL(string: "https://skyphone.anandxyz.chatgpt.site/#vpn")!)
+                        Link("VPN 设置与已测试的配置", destination: URL(string: "https://skyphone.anandxyz.chatgpt.site/#vpn")!)
                             .frame(minHeight: 44)
                             .accessibilityIdentifier("vpnSetupFAQ")
                     }
@@ -261,26 +262,26 @@ private struct VPNConflictScreen: View {
                             startPoint: .topLeading, endPoint: .bottomTrailing), in: Circle())
                         .shadow(color: .blue.opacity(0.2), radius: 14, y: 7).accessibilityHidden(true)
                     VStack(spacing: 10) {
-                        Text("Connect to SkyPhone").font(.title.bold()).tracking(-0.6)
+                        Text("连接 SkyPhone").font(.title.bold()).tracking(-0.6)
                             .accessibilityAddTraits(.isHeader)
-                        Text("SkyPhone uses a local VPN to control your iPhone.")
+                        Text("SkyPhone 通过本机 VPN 控制这台 iPhone。")
                             .foregroundStyle(.secondary)
                     }.multilineTextAlignment(.center)
                     if downloading {
-                        ProgressView("Downloading and checking setup files…")
-                        Text("Your current VPN stays on until the files are ready.")
+                        ProgressView("正在下载并检查设置文件…")
+                        Text("文件准备好之前，当前 VPN 会保留连接。")
                     } else {
                         HStack(alignment: .top, spacing: 12) {
                             Image(systemName: "info.circle").foregroundStyle(.blue).accessibilityHidden(true)
                             VStack(alignment: .leading, spacing: 8) {
-                                Text("Another VPN may be active").font(.headline)
-                                Text("Switching to SkyPhone may disconnect your VPN and interrupt access to ChatGPT or work.")
+                                Text("可能已有 VPN 正在使用").font(.headline)
+                                Text("切换到 SkyPhone 可能会断开原有 VPN，影响 ChatGPT 或工作网络。")
                             }
                         }
                         .padding(20).frame(maxWidth: .infinity, alignment: .leading)
                         .background(Color(uiColor: .secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 24))
                         if failed {
-                            Text("The download failed. Your VPN hasn’t changed. Try again or switch now and download the files during setup.")
+                            Text("下载失败，当前 VPN 未变。请重试，或先切换再下载。")
                             DownloadConnectionCheck()
                         }
                     }
@@ -299,27 +300,27 @@ private struct VPNConflictScreen: View {
                         if needsFiles { downloading = true }
                         else { finish(true) }
                     } label: {
-                        Text(failed ? "Retry download" : "Connect and continue")
+                        Text(failed ? "重新下载" : "连接并继续")
                             .font(.headline).frame(maxWidth: .infinity, minHeight: 56)
                             .foregroundStyle(.white)
                             .background(Color(red: 0.14, green: 0.35, blue: 0.88), in: RoundedRectangle(cornerRadius: 20))
                     }
                     if failed {
-                        Button("Switch and download later") { finish(true) }.frame(minHeight: 44)
+                        Button("先切换，稍后下载") { finish(true) }.frame(minHeight: 44)
                     }
                     Button { showingHelp = true } label: {
                         HStack {
-                            Text("I need my current VPN")
+                            Text("保留我当前的 VPN")
                             Image(systemName: "chevron.right").accessibilityHidden(true)
                         }.frame(minHeight: 44)
                     }
                 }.padding(.horizontal, 24).padding(.vertical, 12)
             }
         }
-        .navigationTitle("Phone setup").navigationBarTitleDisplayMode(.inline)
+        .navigationTitle("手机设置").navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .cancellationAction) {
-                Button("Cancel", role: .cancel) { finish(false) }
+                Button("取消", role: .cancel) { finish(false) }
                     .accessibilityIdentifier("vpnChoiceCancel")
             }
         }
@@ -353,11 +354,11 @@ struct VPNRecoveryActions: View {
         VStack(spacing: 0) {
             if showCheckAgain {
                 Button { model.checkVPNReachability() } label: {
-                    Label(model.checkingVPN ? "Checking…" : "Check again", systemImage:"arrow.clockwise")
+                    Label(model.checkingVPN ? "正在检查…" : "重新检查", systemImage:"arrow.clockwise")
                         .frame(minHeight:44)
                 }.disabled(model.checkingVPN)
             }
-            Button("Disconnect SkyPhone VPN", role:.destructive) {
+            Button("断开 SkyPhone VPN", role:.destructive) {
                 guard !model.localConnection.usingExistingRoute else {
                     model.clearVPNWarning()
                     return

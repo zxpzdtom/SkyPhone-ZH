@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- SkyPhone 中文版：独立 App、URL 及权限提示。 -->
 <plist version="1.0"><dict>
   <!-- Standard encryption, no France distribution. Revisit when either changes. -->
   <key>ITSAppUsesNonExemptEncryption</key><false/>
-  <key>CFBundleDevelopmentRegion</key><string>en</string>
-  <key>CFBundleDisplayName</key><string>SkyPhone</string>
+  <key>CFBundleDevelopmentRegion</key><string>zh-Hans</string>
+  <key>CFBundleDisplayName</key><string>SkyPhone 中文版</string>
   <key>CFBundleExecutable</key><string>$(EXECUTABLE_NAME)</string>
   <key>CFBundleIdentifier</key><string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
   <key>CFBundleName</key><string>$(PRODUCT_NAME)</string>
@@ -13,18 +14,18 @@
   <key>CFBundleURLTypes</key>
   <array><dict>
     <key>CFBundleURLName</key><string>$(PRODUCT_BUNDLE_IDENTIFIER).reply</string>
-    <key>CFBundleURLSchemes</key><array><string>skydive</string></array>
+    <key>CFBundleURLSchemes</key><array><string>skyphone-zh</string></array>
   </dict></array>
-  <key>CFBundleVersion</key><string>122</string>
+  <key>CFBundleVersion</key><string>123</string>
   <key>SkyPhoneFeedbackEnabled</key><string>$(SKYPHONE_FEEDBACK_ENABLED)</string>
   <key>SkyPhoneReviewCode</key><string>$(SKYPHONE_REVIEW_CODE)</string>
   <key>SkyPhoneMixpanelToken</key><string>$(SKYPHONE_MIXPANEL_TOKEN)</string>
   <key>SkyPhoneMixpanelRegion</key><string>$(SKYPHONE_MIXPANEL_REGION)</string>
   <key>UIBackgroundModes</key><array><string>audio</string><string>processing</string><string>screen-capture</string></array>
   <key>BGTaskSchedulerPermittedIdentifiers</key><array><string>$(PRODUCT_BUNDLE_IDENTIFIER).probe.*</string></array>
-  <key>NSCameraUsageDescription</key><string>SkyPhone AI uses a video library for live screen sharing. Screen sharing does not use your camera. You can deny camera access.</string>
-  <key>NSMicrophoneUsageDescription</key><string>Share your voice with OpenAI during a live session.</string>
-  <key>NSLocalNetworkUsageDescription</key><string>SkyPhone uses the local network to find and pair with this iPhone so you can control it by voice.</string>
+  <key>NSCameraUsageDescription</key><string>屏幕共享使用的视频组件可能请求相机权限。共享屏幕不需要相机，可以拒绝。</string>
+  <key>NSMicrophoneUsageDescription</key><string>用于本机收音测试和实时会话。仅在会话开启后向 OpenAI 共享语音。</string>
+  <key>NSLocalNetworkUsageDescription</key><string>用于查找并配对这台 iPhone，以便进行本机控制。</string>
   <key>NSBonjourServices</key><array>
     <string>_remotepairing-pairable-host._tcp</string>
     <string>_remotepairing._tcp</string>

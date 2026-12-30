@@ -1,3 +1,4 @@
+// SkyPhone 中文版：修改界面文字与本机提示。
 import PhoneProbeCore
 import SwiftUI
 import UIKit
@@ -76,11 +77,11 @@ struct ProbeTargetButton: UIViewRepresentable {
             button.imageView?.contentMode = .scaleAspectFit
             button.contentHorizontalAlignment = .fill
             button.contentVerticalAlignment = .fill
-            button.accessibilityLabel = "SkyPhone logo"
+            button.accessibilityLabel = "SkyPhone 标志"
             return
         }
         var configuration = UIButton.Configuration.filled()
-        configuration.title = activated ? "Activation observed" : "Test target"
+        configuration.title = activated ? "已检测到点击" : "测试目标"
         configuration.image = UIImage(systemName: "scope")
         configuration.imagePadding = 8
         configuration.buttonSize = .large

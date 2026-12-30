@@ -1,3 +1,4 @@
+// SkyPhone 中文版：修改界面文字与本机提示。
 import Foundation
 import Security
 import Network
@@ -6,12 +7,12 @@ enum TrojanFailure: LocalizedError {
     case invalid, vault, listener, destination, connection, response
     var errorDescription: String? {
         switch self {
-        case .invalid: "Check the Trojan host, port, password and optional TLS server name."
-        case .vault: "Unlock this iPhone and check Automatic proxy in Settings."
-        case .listener: "Couldn’t start the private proxy. Check Automatic proxy in Settings."
-        case .destination: "This destination is not allowed by the automatic proxy."
-        case .connection: "Proxy connection failed. Check the node, password and TLS server name."
-        case .response: "The service did not return an HTTPS response."
+        case .invalid: "请检查 Trojan 主机、端口、密码和可选的 TLS 服务器名称。"
+        case .vault: "请解锁 iPhone，检查设置中的「自动代理」。"
+        case .listener: "无法启动专用代理。请检查设置中的「自动代理」。"
+        case .destination: "自动代理不允许连接此目标。"
+        case .connection: "代理连接失败。请检查节点、密码和 TLS 服务器名称。"
+        case .response: "服务未返回 HTTPS 响应。"
         }
     }
 }

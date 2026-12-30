@@ -1,3 +1,4 @@
+// SkyPhone 中文版：修改界面文字与本机提示。
 import Foundation
 
 // Each picker presentation owns a new instance. Ending it is irreversible.
@@ -92,17 +93,17 @@ extension GlideReport.End {
     var sharingMessage: String {
         switch self {
         case .sharingBackgrounded:
-            "Sharing was interrupted. Tap Start sharing and keep SkyPhone open until it’s listening."
+            "共享中断。请点「开始共享」，保持应用打开直到显示「正在聆听」。"
         case .sharingPanelTimeout:
-            "Dismiss the sharing panel and tap Start sharing again. After the countdown, tap outside the panel."
+            "请先收起共享面板，再点「开始共享」。倒数结束后，立即点面板外的空白处。"
         case .sharingFirstFrameTimeout:
-            "SkyPhone didn’t receive your screen. Dismiss the panel and tap Start sharing to try again."
+            "未收到屏幕画面。请收起面板并点「开始共享」重试。"
         case .sharingCancelled:
-            "Sharing canceled. Tap Start sharing when you’re ready."
+            "已取消共享，准备好后点「开始共享」。"
         case .sharingStopped:
-            "Sharing ended. Dismiss the panel, then tap Start sharing to try again."
+            "共享已结束。请收起面板，再点「开始共享」重试。"
         default:
-            "Screen sharing unavailable. Dismiss the panel and tap Start sharing to try again."
+            "屏幕共享不可用。请收起面板，再点「开始共享」重试。"
         }
     }
 }

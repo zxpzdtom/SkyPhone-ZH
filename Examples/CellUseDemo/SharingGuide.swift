@@ -1,3 +1,4 @@
+// SkyPhone 中文版：修改界面文字与本机提示。
 import SwiftUI
 
 struct SharingGuide: View {
@@ -7,18 +8,18 @@ struct SharingGuide: View {
         NavigationStack {
             ScrollView {
                 VStack(alignment: .leading, spacing: 24) {
-                    step(1, "In SkyPhone, tap **Start sharing**.")
-                    step(2, "In the iPhone panel, tap **Share Entire Screen** once.")
-                    step(3, "Wait for the countdown to finish. If the panel stays open, tap outside it.")
+                    step(1, "在 SkyPhone 中点 **开始共享**。")
+                    step(2, "在 iPhone 的系统面板中点一次 **共享整个屏幕**。")
+                    step(3, "等待倒数结束。若面板未收起，请立即点面板下方的空白处。")
                 }
                 .frame(maxWidth: 480, alignment: .leading)
                 .padding(24)
             }
-            .navigationTitle("How to share your screen")
+            .navigationTitle("如何共享屏幕")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) {
-                    Button("Done") { dismiss() }
+                    Button("完成") { dismiss() }
                 }
             }
         }

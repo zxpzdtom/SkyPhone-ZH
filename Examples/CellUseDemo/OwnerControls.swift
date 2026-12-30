@@ -1,3 +1,4 @@
+// SkyPhone 中文版：修改界面文字与本机提示。
 import SwiftUI
 
 struct OwnerReview: View {
@@ -6,20 +7,20 @@ struct OwnerReview: View {
 
     var body: some View {
         VStack(spacing:20) {
-            Label("Allow this step?",systemImage:"hand.raised").font(.title2.bold())
+            Label("允许这一步操作？",systemImage:"hand.raised").font(.title2.bold())
             ScrollView {
                 Text(verbatim:prompt.text).privacySensitive()
                     .frame(maxWidth:.infinity,alignment:.leading)
             }.frame(maxHeight:260)
-            Text("Phone control is waiting. This request expires after 90 seconds.")
+            Text("手机控制正在等待确认，请在 90 秒内回应。")
                 .font(.footnote).foregroundStyle(.secondary)
             HStack {
-                Button("Don’t Allow",role:.cancel) { live.answerOwnerPrompt(prompt.id,allow:false) }
+                Button("不允许",role:.cancel) { live.answerOwnerPrompt(prompt.id,allow:false) }
                     .buttonStyle(.bordered)
-                Button("Allow") { live.answerOwnerPrompt(prompt.id,allow:true) }
+                Button("允许") { live.answerOwnerPrompt(prompt.id,allow:true) }
                     .buttonStyle(.borderedProminent)
             }.controlSize(.large)
-            Button("Stop session",role:.destructive) { live.stop() }
+            Button("结束会话",role:.destructive) { live.stop() }
         }
         .padding(24)
         .background(.regularMaterial,in:RoundedRectangle(cornerRadius:24))
@@ -54,9 +55,9 @@ struct OwnerComposer: View {
         VStack(spacing:4) {
             if composing {
                 if draft.trimmingCharacters(in:.whitespacesAndNewlines).utf8.count > 4000 {
-                    Text("Message too long. Shorten it to send.").font(.footnote)
+                    Text("消息太长，请缩短后发送。").font(.footnote)
                 } else if failed {
-                    Text("Message wasn’t sent. Try again.").font(.footnote)
+                    Text("消息未发送，请重试。").font(.footnote)
                 }
                 HStack(alignment:.bottom,spacing:4) {
                     Button {
@@ -67,16 +68,16 @@ struct OwnerComposer: View {
                             .frame(width:44,height:44)
                     }
                     .buttonStyle(.borderless)
-                    .accessibilityLabel(expanded ? "Collapse message" : "Expand message")
+                    .accessibilityLabel(expanded ? "收起消息" : "展开消息")
                     Group {
                         if expanded {
                             TextEditor(text:$draft)
                                 .focused($focused, equals:.expanded)
                                 .scrollContentBackground(.hidden)
                                 .frame(height:min(editorHeight, 156))
-                                .accessibilityLabel("Message SkyPhone")
+                                .accessibilityLabel("给 SkyPhone 发消息")
                         } else {
-                            TextField("Message SkyPhone…",text:$draft)
+                            TextField("给 SkyPhone 发消息…",text:$draft)
                                 .focused($focused, equals:.compact)
                                 .submitLabel(.send).onSubmit(send)
                         }
@@ -90,7 +91,7 @@ struct OwnerComposer: View {
                             .font(.system(size:34)).frame(width:44,height:44)
                     }
                     .buttonStyle(.borderless).disabled(!valid)
-                    .accessibilityLabel("Send message")
+                    .accessibilityLabel("发送消息")
                 }
                 .padding(.horizontal,4).padding(.vertical,3)
                 .background(.white,in:RoundedRectangle(cornerRadius:25,style:.continuous))

@@ -1,3 +1,4 @@
+// SkyPhone 中文版：修改界面文字与本机提示。
 import Network
 import SwiftUI
 
@@ -6,21 +7,21 @@ import SwiftUI
 enum CellularStartup: Equatable {
     case pause, resume
 
-    static let pauseTitle = "Turn on Airplane Mode"
-    static let pauseSteps = "In Control Center, turn on Airplane Mode and keep Wi-Fi off. Come back and tap Retry connection while still offline."
-    static let pauseNote = "Airplane Mode interrupts calls. You can turn off Cellular Data instead, or join Wi-Fi."
-    static let restoreHint = "If you’re still offline, turn off Airplane Mode or turn Cellular Data back on."
+    static let pauseTitle = "开启飞行模式"
+    static let pauseSteps = "在控制中心打开飞行模式，并保持 Wi-Fi 关闭。离线时返回这里，点「重试连接」。"
+    static let pauseNote = "飞行模式会中断通话。也可以改为关闭蜂窝数据，或连接 Wi-Fi。"
+    static let restoreHint = "如果仍未联网，请关闭飞行模式或开启蜂窝数据。"
 
     func guidance(wifi: Bool) -> (title: String, steps: String, note: String?) {
         switch self {
         case .pause where wifi:
-            return ("Retry on Wi-Fi", "Tap Retry connection to check phone control over Wi-Fi.", nil)
+            return ("通过 Wi-Fi 重试", "点「重试连接」，通过 Wi-Fi 检查手机控制功能。", nil)
         case .pause:
             return (CellularStartup.pauseTitle, CellularStartup.pauseSteps, CellularStartup.pauseNote)
         case .resume:
-            let steps = wifi ? "Tap Start sharing when you’re ready."
-                : "If you’re offline, turn off Airplane Mode or turn Cellular Data back on. Once online, tap Start sharing."
-            return ("Phone control is ready", steps, "Starting a session shares your microphone and entire screen, including visible notifications, with OpenAI.")
+            let steps = wifi ? "准备好后，点「开始共享」。"
+                : "若仍处于离线状态，请关闭飞行模式或开启蜂窝数据。联网后点「开始共享」。"
+            return ("手机控制已就绪", steps, "开始会话后，你的麦克风声音和整个屏幕（包括可见通知）将共享给 OpenAI。")
         }
     }
 
@@ -133,9 +134,9 @@ struct CellularStartupView: View {
                                     .font(.title2.bold()).foregroundStyle(ready ? Color.green : Color.blue)
                                     .padding(9).background(.white,in:Circle())
                             }.accessibilityHidden(true)
-                        Text(joining ? "Waiting for Wi-Fi" : guidance.title)
+                        Text(joining ? "等待连接 Wi-Fi" : guidance.title)
                             .font(.title2.bold()).accessibilityAddTraits(.isHeader)
-                        Text(joining ? "Wait for the Wi-Fi icon, then tap Retry connection." : guidance.steps)
+                        Text(joining ? "等 Wi-Fi 图标出现后，点「重试连接」。" : guidance.steps)
                         if !message.isEmpty && !joining && !(wifi && !ready) {
                             Text(message).font(.callout).foregroundStyle(.secondary)
                         }
@@ -144,7 +145,7 @@ struct CellularStartupView: View {
                             Text(note).font(.footnote).foregroundStyle(.secondary)
                         }
                         Button(action: { proceed(hint == .waiting && route.route == .cellularOnly) }) {
-                            Text(working ? "Checking…" : ready ? "Start sharing" : "Retry connection")
+                            Text(working ? "正在检查…" : ready ? "开始共享" : "重试连接")
                                 .font(.headline).frame(maxWidth:.infinity,minHeight:44)
                         }.buttonStyle(.borderedProminent).buttonBorderShape(.capsule).disabled(working || !route.canTap(at: observedAt, recovering: !ready))
                     }.multilineTextAlignment(.center).padding(22)
@@ -161,8 +162,8 @@ struct CellularStartupView: View {
                     observedAt = now
                 }
             }
-            .navigationTitle("Phone control").navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement:.cancellationAction) { Button("Cancel",action:cancel) } }
+            .navigationTitle("手机控制").navigationBarTitleDisplayMode(.inline)
+            .toolbar { ToolbarItem(placement:.cancellationAction) { Button("取消",action:cancel) } }
         }
     }
 }

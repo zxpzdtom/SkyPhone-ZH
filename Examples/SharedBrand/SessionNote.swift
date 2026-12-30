@@ -1,3 +1,4 @@
+// SkyPhone 中文版：修改界面文字与本机提示。
 import Foundation
 
 // Plain text only. Only the bounded preview goes into a Live Activity.
@@ -84,31 +85,31 @@ enum ControlIssue: String, Codable, Sendable {
 
     var title: String {
         switch self {
-        case .screen: "Waiting for the screen"
-        case .touch: "Waiting for touch control"
-        case .orientation: "Rotate your iPhone"
-        case .safety: "Checking this action"
-        case .silent: "No sound detected"
-        case .muted: "Paused · Mic muted"
-        case .interrupted: "Reconnecting microphone…"
-        case .disconnected: "Phone disconnected"
-        case .service: "Connection lost"
-        case .confirmation: "Confirmation needed"
+        case .screen: "等待屏幕画面"
+        case .touch: "等待触控"
+        case .orientation: "请竖直握持 iPhone"
+        case .safety: "正在检查操作"
+        case .silent: "未检测到声音"
+        case .muted: "已暂停 · 麦克风静音"
+        case .interrupted: "正在重新连接麦克风…"
+        case .disconnected: "手机已断开"
+        case .service: "连接中断"
+        case .confirmation: "需要确认"
         }
     }
 
     var hint: String {
         switch self {
-        case .screen: "Unlock your iPhone and keep the screen on."
-        case .touch: "If control doesn’t return, reconnect in SkyPhone."
-        case .orientation: "Hold your iPhone upright to continue."
-        case .safety: "Wait for the check to finish."
-        case .silent: "Check your microphone and audio input."
-        case .muted: "Open SkyPhone to unmute and resume."
-        case .interrupted: "Screen sharing and control are paused while SkyPhone tries to reconnect your microphone."
-        case .disconnected: "Open SkyPhone to reconnect this iPhone."
-        case .service: "Check your network and start another session."
-        case .confirmation: "Review the action on your iPhone before continuing."
+        case .screen: "请解锁 iPhone 并保持亮屏。"
+        case .touch: "若控制未恢复，请返回 SkyPhone 重新连接。"
+        case .orientation: "请竖直握持 iPhone 后继续。"
+        case .safety: "请等待检查完成。"
+        case .silent: "请检查麦克风，并退出 Mac 的 Device Hub。"
+        case .muted: "请打开 SkyPhone 取消静音并继续。"
+        case .interrupted: "重新连接麦克风时，屏幕共享与控制会暂停。"
+        case .disconnected: "打开 SkyPhone 重新连接此 iPhone。"
+        case .service: "请检查网络并开启新会话。"
+        case .confirmation: "继续前请在 iPhone 上核对操作。"
         }
     }
 }

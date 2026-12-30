@@ -1,3 +1,4 @@
+// SkyPhone 中文版：修改界面文字与本机提示。
 @preconcurrency import ActivityKit
 import Foundation
 
@@ -19,8 +20,8 @@ import Foundation
     static func alertTitle(for kind: SessionNote.Kind) -> String {
         switch kind {
         case .reply: return "SkyPhone"
-        case .done: return "SkyPhone · Done"
-        case .help: return "SkyPhone needs help"
+        case .done: return "SkyPhone · 已完成"
+        case .help: return "SkyPhone 需要协助"
         case .progress: return "SkyPhone"
         }
     }

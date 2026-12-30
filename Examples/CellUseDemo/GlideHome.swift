@@ -1,3 +1,4 @@
+// SkyPhone 中文版：修改界面文字与本机提示。
 import AVFAudio
 import Combine
 import NetworkExtension
@@ -13,7 +14,7 @@ private struct ReplyVolumeWarning: View {
     var body: some View {
         VStack {
             if muted {
-                Label("Turn up the volume to hear replies.", systemImage: "speaker.slash.fill")
+                Label("请调高音量以收听回复。", systemImage: "speaker.slash.fill")
                     .font(.footnote)
                     .accessibilityIdentifier("spokenRepliesMuted")
                     .padding(.bottom, 8)
@@ -75,6 +76,7 @@ struct GlideHome: View {
     @State private var showAccessConfirmation = false
     @State private var login: Task<Void,Never>?
     @State private var settings = false
+    @State private var initialVoice = ProcessInfo.processInfo.arguments.contains("showVoiceSettings")
     @State private var showSignInDetails = false
     @State private var showNotifications = false
     @State private var returnedFromSession = false
@@ -162,7 +164,7 @@ struct GlideHome: View {
     }
 
     private var accessConfirmation: some View {
-        Label("Skydive access confirmed",systemImage:"checkmark.circle.fill")
+        Label("已确认 Skydive 权限",systemImage:"checkmark.circle.fill")
             .font(.subheadline.weight(.semibold))
             .foregroundStyle(Color(red:0.02,green:0.43,blue:0.24))
             .fixedSize(horizontal:false,vertical:true)
@@ -175,94 +177,94 @@ struct GlideHome: View {
     }
 
     private var title: String {
-        if reconnect != nil { return "Getting ready…" }
+        if reconnect != nil { return "准备中…" }
         if live.connected {
-            if live.reconnectingPhone { return "Reconnecting to iPhone…" }
+            if live.reconnectingPhone { return "正在重新连接 iPhone…" }
             if let issue = live.issue { return issue.title }
-            if live.paused { return "Paused" }
-            if live.speech.playing { return "Speaking" }
-            if live.quietInput { return "No sound detected" }
+            if live.paused { return "已暂停" }
+            if live.speech.playing { return "正在朗读" }
+            if live.quietInput { return "未检测到声音" }
             if let note = live.note {
                 switch note.kind {
-                case .reply: return "Reply"
-                case .done: return "Done"
-                case .help: return "Needs help"
-                case .progress: return "Working"
+                case .reply: return "回复"
+                case .done: return "完成"
+                case .help: return "需要协助"
+                case .progress: return "正在处理"
                 }
             }
-            return live.audioReady ? "Listening" : "Connecting…"
+            return live.audioReady ? "正在聆听" : "正在连接…"
         }
-        if live.active { return "Connecting…" }
-        if account.busy { return account.code.isEmpty ? "Connecting…" : "Approve on OpenAI" }
-        if showVPNWarning { return "Check your connection" }
-        if !account.signedIn { return "Connect ChatGPT" }
-        if account.checkingAccess || needsInitialCheck { return "Checking Skydive access…" }
-        if resumingSetup { return "Finish phone setup" }
-        if connectedBeforeSetup { return "ChatGPT connected" }
-        if account.skydiveAccessDenied { return "ChatGPT session declined" }
-        if account.availability == .unavailable { return "Skydive unavailable" }
-        if account.needsAccessDecision { return "Couldn’t verify access" }
+        if live.active { return "正在连接…" }
+        if account.busy { return account.code.isEmpty ? "正在连接…" : "请在 OpenAI 确认" }
+        if showVPNWarning { return "请检查网络连接" }
+        if !account.signedIn { return "连接 ChatGPT" }
+        if account.checkingAccess || needsInitialCheck { return "正在检查 Skydive 权限…" }
+        if resumingSetup { return "完成手机设置" }
+        if connectedBeforeSetup { return "已连接 ChatGPT" }
+        if account.skydiveAccessDenied { return "ChatGPT 拒绝了会话" }
+        if account.availability == .unavailable { return "Skydive 暂不可用" }
+        if account.needsAccessDecision { return "无法确认权限" }
         if let homeIssue { return homeIssue.title }
-        return canStart ? "Ready to dive?" : "Connect this iPhone"
+        return canStart ? "准备好了吗？" : "连接此 iPhone"
     }
     private var sharingDisclosure: String {
-        "OpenAI can hear you and see your full screen."
+        "OpenAI 可以听到你的声音，并看到整个屏幕。"
     }
     private var subtitle: String {
-        if reconnect != nil { return "Keep your iPhone upright while SkyPhone connects." }
+        if reconnect != nil { return "连接时请保持 iPhone 竖直。" }
         if showVPNWarning { return model.vpnRecoveryHint }
         if resumingSetup { return recovery.guidance }
-        if live.reconnectingPhone { return "Control is paused. You can still stop sharing." }
+        if live.reconnectingPhone { return "控制已暂停，仍可停止共享。" }
         if let homeIssue { return homeIssue.detail }
         if let issue = live.issue { return issue.hint }
         if live.active { return live.quietInput || live.paused ? live.message : live.note?.text ?? live.message }
         if account.busy {
-            if account.code.isEmpty { return "Finish signing in with OpenAI." }
-            return copied ? "Paste the code on OpenAI’s page and approve. Tap Done to return." : "Copy the code and open OpenAI in one tap."
+            if account.code.isEmpty { return "请在 OpenAI 完成登录。" }
+            return copied ? "在 OpenAI 页面粘贴代码并批准，然后点「完成」返回。" : "一键复制代码并打开 OpenAI。"
         }
         if !account.signedIn {
-            return canStart ? "Choose the account you want to use with SkyPhone." : "Sign in to check your Skydive access."
+            return canStart ? "请选择用于 SkyPhone 的账号。" : "登录以检查 Skydive 使用权限。"
         }
-        if connectedBeforeSetup { return "Set up phone control to start using voice commands." }
-        if account.checkingAccess || needsInitialCheck { return "Your screen and microphone are off." }
+        if connectedBeforeSetup { return "先设置手机控制，即可使用语音指令。" }
+        if account.checkingAccess || needsInitialCheck { return "当前未共享屏幕和麦克风。" }
         if account.skydiveAccessDenied {
             switch account.denialCheck {
-            case .unavailable: return "Skydive isn’t available for this account right now. Switch accounts or check again later."
-            case .unknown: return account.accessFailure?.hint ?? "Couldn’t verify Skydive access. Check your connection and try again."
-            case .saveFailed: return "Couldn’t save the access check. Unlock your iPhone and try again."
+            case .unavailable: return "此账号暂时无法使用 Skydive。请切换账号或稍后再查。"
+            case .unknown: return account.accessFailure?.hint ?? "无法确认 Skydive 权限。请检查网络后重试。"
+            case .saveFailed: return "无法保存检查结果，请解锁 iPhone 后重试。"
             case nil where account.showSessionHelp:
-                return "Your access check passed, but ChatGPT declined another session (HTTP 403). Keep your pairing. Try again later or report the issue in Settings → Send Feedback."
-            default: return "ChatGPT declined this session (HTTP 403). Check Skydive access again or switch accounts."
+                return "权限检查已通过，但 ChatGPT 再次拒绝会话（HTTP 403）。请保留配对，稍后重试，或在「设置」中点「发送反馈」。"
+            default: return "ChatGPT 拒绝了本次会话（HTTP 403）。请重新检查 Skydive 权限或切换账号。"
             }
         }
         if account.availability == .unavailable {
-            return "Skydive isn’t available for this ChatGPT account right now. Switch accounts or check again later."
+            return "当前 ChatGPT 账号暂时无法使用 Skydive，请切换账号或稍后再试。"
         }
         if account.needsAccessDecision, let failure = account.accessFailure { return failure.hint }
         if account.requiresAccessRecheck {
-            return "ChatGPT refused the session (HTTP 403). Try a network where ChatGPT works, then check access again."
+            return "ChatGPT 拒绝了会话（HTTP 403）。请换用能访问 ChatGPT 的网络，再检查权限。"
         }
         if account.needsAccessDecision {
-            return "Check your connection and try again. If you continue, SkyPhone will verify access when you start a session."
+            return "请检查网络后重试。如果继续，将在开始会话时确认权限。"
         }
-        return canStart ? sharingDisclosure : "Set up screen sharing and touch control."
+        return canStart ? sharingDisclosure : "设置屏幕共享和触控。"
     }
     private var showsReply: Bool {
         live.active && live.note != nil && live.issue == nil && !live.quietInput && !live.paused
     }
 
     private var actionTitle: String {
-        if reconnect != nil { return "Cancel" }
-        if account.busy { return "Cancel sign-in" }
-        if !account.signedIn { return "Continue with ChatGPT" }
-        if account.checkingAccess || needsInitialCheck { return "Checking access…" }
+        if reconnect != nil { return "取消" }
+        if account.busy { return "取消登录" }
+        if !account.signedIn { return "使用 ChatGPT 继续" }
+        if account.checkingAccess || needsInitialCheck { return "正在检查权限…" }
         if account.skydiveAccessDenied {
-            return account.showSessionHelp ? "Troubleshoot session" : "Check access again"
+            return account.showSessionHelp ? "排查会话问题" : "重新检查权限"
         }
-        if account.availability == .unavailable { return "Switch ChatGPT account" }
-        if account.needsAccessDecision { return "Check again" }
-        if recovery != .none { return "Resume setup" }
-        return canStart ? "Start sharing" : "Set up phone control"
+        if account.availability == .unavailable { return "切换 ChatGPT 账号" }
+        if account.needsAccessDecision { return "重新检查" }
+        if recovery != .none { return "继续设置" }
+        return canStart ? "开始共享" : "设置手机控制"
     }
 
     private func handleShortcut() {
@@ -273,7 +275,7 @@ struct GlideHome: View {
         guard !account.skydiveAccessDenied, !account.needsAccessDecision, !needsInitialCheck else { return }
         if settings {
             settings = false
-            problem = canStart ? "Settings closed. Tap Start sharing when you’re ready." : ""
+            problem = canStart ? "已关闭设置。准备好后点「开始共享」。" : ""
             return
         }
         beginSharing(fromShortcut:true)
@@ -379,8 +381,8 @@ struct GlideHome: View {
             }
             guard step.accepts(path) else {
                 cellularMessage = step == .pause
-                    ? "Stay in Airplane Mode with Wi-Fi off, or turn off Cellular Data. Then retry."
-                    : "Once you’re back online, tap Start sharing again."
+                    ? "请保持飞行模式开启并关闭 Wi-Fi，或关闭蜂窝数据，然后重试。"
+                    : "重新联网后，再点「开始共享」。"
                 return
             }
             guard account.signedIn, !account.checkingAccess, !account.busy,
@@ -396,7 +398,7 @@ struct GlideHome: View {
                 cellularStep = nil
                 guard model.readyToStream, model.localConnection.status == .connected else {
                     restoreFailed = true
-                    problem = "Phone control was interrupted. Tap Start sharing to reconnect."
+                    problem = "手机控制已中断，点「开始共享」重新连接。"
                     if !model.closing { await model.stop() }
                     return
                 }
@@ -437,8 +439,8 @@ struct GlideHome: View {
                 }
                 cellularStep = nil
                 problem = path == .wifi
-                    ? "SkyPhone couldn’t reconnect to your phone. Check your Wi-Fi connection and try again."
-                    : "Turn off Airplane Mode or turn Cellular Data back on. Join Wi-Fi and try again."
+                    ? "无法重新连接手机。请检查 Wi-Fi 后重试。"
+                    : "请关闭飞行模式或开启蜂窝数据，连接 Wi-Fi 后重试。"
             }
         }
     }
@@ -456,7 +458,7 @@ struct GlideHome: View {
             if checkNotifications && alwaysNotify {
                 let settings = await UNUserNotificationCenter.current().notificationSettings()
                 guard await waitForActiveStart(), !Task.isCancelled else {
-                    if !Task.isCancelled { problem = "Keep SkyPhone open and tap Start sharing to try again." }
+                    if !Task.isCancelled { problem = "保持 SkyPhone 打开，点「开始共享」重试。" }
                     return
                 }
                 if settings.authorizationStatus == .notDetermined {
@@ -494,10 +496,10 @@ struct GlideHome: View {
                     if !Task.isCancelled {
                         if model.backgrounded || UIApplication.shared.applicationState == .background {
                             exit = .backgrounded
-                            problem = "Start interrupted. Keep SkyPhone open and tap Start sharing again."
+                            problem = "启动中断。保持 SkyPhone 打开，再点「开始共享」。"
                         } else if !active {
                             exit = .inactiveTimeout
-                            problem = "Keep SkyPhone open and tap Start sharing to try again."
+                            problem = "保持 SkyPhone 打开，点「开始共享」重试。"
                         } else {
                             exit = .eligibilityChanged
                         }
@@ -512,7 +514,7 @@ struct GlideHome: View {
                 guard !Task.isCancelled else { return }
                 if error is CancellationError {
                     if exit == .restoreInterrupted {
-                        problem = "Phone control was interrupted. Tap Start sharing to reconnect."
+                        problem = "手机控制已中断，点「开始共享」重新连接。"
                     }
                     return
                 }
@@ -541,18 +543,18 @@ struct GlideHome: View {
                 switch error as? GlideReconnectError {
                 case .pairing, .choose: setup = true
                 case .tunnel: recovery = .vpn
-                case .network: problem = "Check Wi-Fi and SkyPhone’s Local Network permission, then try again."
-                case .busy: problem = "Phone control is busy. Try again in a moment."
+                case .network: problem = "请检查 Wi-Fi 和 SkyPhone 的本地网络权限后重试。"
+                case .busy: problem = "手机控制正忙，请稍后重试。"
                 default:
                     switch model.lastFailure {
                     case .peerAuthenticationFailed, .pairingRejected: recovery = .pairAgain
                     case .needsPairing, .corruptPairingRecord:
-                        problem = "SkyPhone couldn’t verify your pairing. Open Settings, then Phone control to pair again."
+                        problem = "无法验证配对。请打开「设置」中的「手机控制」重新配对。"
                     case .developerImageUnavailable, .developerImageIncompatible:
-                        problem = "Open Settings → Phone control → Reconnect → Prepare iPhone to install the developer image."
-                    case .developerModeDisabled: problem = "Turn on Developer Mode in Settings under Privacy & Security."
+                        problem = "打开「设置 → 手机控制 → 重新连接 → 准备 iPhone」安装开发者映像。"
+                    case .developerModeDisabled: problem = "请在系统「设置 → 隐私与安全性」中开启开发者模式。"
                     case .secureConnectionFailed: recovery = .verification
-                    case .deviceLocked: problem = "Unlock this iPhone and try again."
+                    case .deviceLocked: problem = "请解锁这台 iPhone 后重试。"
                     default:
                         phoneIssue = HomeReconnect(check:lastCheck, routeChanged:model.localConnection.status != .connected)
                     }
@@ -579,13 +581,13 @@ struct GlideHome: View {
                     Image(systemName:composing ? "keyboard.chevron.compact.down" : "keyboard")
                         .frame(width:46,height:46).background(blue.opacity(0.08),in:Circle())
                 }
-                .accessibilityLabel(composing ? "Hide keyboard" : "Type a message")
+                .accessibilityLabel(composing ? "收起键盘" : "输入消息")
             }
             if live.connected {
                 Button {
                     if live.paused { live.resumeFromButton(model) } else { live.pause() }
                 } label: {
-                    Label(live.needsUnmute ? "Unmute and resume" : live.paused ? "Resume" : "Pause",
+                    Label(live.needsUnmute ? "取消静音并继续" : live.paused ? "继续" : "暂停",
                           systemImage:live.paused ? "play.fill" : "pause.fill")
                         .font(.subheadline.weight(.semibold))
                         .padding(.horizontal,20).padding(.vertical,10)
@@ -597,14 +599,14 @@ struct GlideHome: View {
             Button {
                 live.stop(allowCellularRestart:true)
             } label: {
-                Label("Stop",systemImage:"stop.fill")
+                Label("停止",systemImage:"stop.fill")
                     .font(.subheadline.weight(.semibold))
                     .padding(.horizontal,20).padding(.vertical,10)
                     .frame(minWidth:100,minHeight:46)
                     .background(blue.opacity(0.08),in:Capsule())
                     .contentShape(Capsule())
             }
-            .accessibilityLabel("Stop session")
+            .accessibilityLabel("结束会话")
         }
         .buttonStyle(.plain)
     }
@@ -614,7 +616,7 @@ struct GlideHome: View {
             let compact = geo.size.height < 690 || textSize >= .xxLarge
             let replySpacing = compact ? 20.0 : min(56,geo.size.height * 0.07)
             let prioritizeVPNCheck = showVPNWarning && account.signedIn && model.possibleVPNConflict
-            let primaryTitle = prioritizeVPNCheck ? (model.checkingVPN ? "Checking…" : "Check again") : (homeIssue == nil ? actionTitle : "Reconnect")
+            let primaryTitle = prioritizeVPNCheck ? (model.checkingVPN ? "正在检查…" : "重新检查") : (homeIssue == nil ? actionTitle : "重新连接")
             let readyToShare = canStart && account.signedIn && !live.active && reconnect == nil &&
                 !account.busy && !account.needsAccessDecision && !account.skydiveAccessDenied &&
                 !showVPNWarning && live.issue == nil && !account.checkingAccess && !needsInitialCheck
@@ -625,12 +627,12 @@ struct GlideHome: View {
                         if account.signedIn {
                             Button { inbox.open() } label: {
                                 Image(systemName:"bubble.left.and.text.bubble.right").font(.title3).padding(12)
-                            }.accessibilityLabel("Replies").padding(.top,14).disabled(reconnect != nil)
+                            }.accessibilityLabel("回复记录").padding(.top,14).disabled(reconnect != nil)
                         } else if choosingLogin {
                             Button { showSignInDetails = true } label: {
                                 Image(systemName:"info.circle").font(.title3)
                                     .frame(width:44,height:44).contentShape(Rectangle())
-                            }.accessibilityLabel("About sign-in").padding(.top,14)
+                            }.accessibilityLabel("关于登录").padding(.top,14)
                         }
                     }
                     .overlay(alignment:.topTrailing) {
@@ -638,14 +640,14 @@ struct GlideHome: View {
                             Image(systemName:"gearshape").font(.title3)
                                 .frame(width:44,height:44)
                                 .contentShape(Rectangle())
-                        }.accessibilityLabel("Settings")
+                        }.accessibilityLabel("设置")
                         .padding(.top,14).disabled(account.busy || account.checkingAccess || reconnect != nil)
                     }
                 if let build = availableBuild, !live.active,
                    reconnect == nil, !account.busy, !showVPNWarning, cellularStep == nil {
                     HStack(spacing: 8) {
                         Link(destination: TestFlightUpdate.invitation) {
-                            Label("Build \(build) available in TestFlight", systemImage: "arrow.down.circle")
+                            Label("TestFlight 已有构建版本 \(build)", systemImage: "arrow.down.circle")
                                 .font(.subheadline.weight(.medium))
                                 .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                                 .contentShape(Rectangle())
@@ -653,7 +655,7 @@ struct GlideHome: View {
                         Button { dismissedBuild = build } label: {
                             Image(systemName: "xmark").frame(width: 44, height: 44)
                         }
-                        .accessibilityLabel("Dismiss update for build \(build)")
+                        .accessibilityLabel("忽略构建版本 \(build) 的更新")
                     }
                     .padding(.leading, 12)
                     .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 14))
@@ -732,15 +734,15 @@ struct GlideHome: View {
                     }
                 }.padding(.top,12)
                 if live.streaming, !actionHintDismissed, !composing, live.ownerPrompt == nil,
-                   title == "Listening", subtitle == GlideLive.listeningPrompt {
-                    Text("“Open Clock and set a five-minute timer.”")
+                   title == "正在聆听", subtitle == GlideLive.listeningPrompt {
+                    Text("“打开时钟，设置五分钟的计时器。”")
                         .font(.subheadline.italic()).foregroundStyle(ink.opacity(0.7))
                         .padding(.top,14)
                 }
                 if account.signedIn && account.skydiveAccessDenied && !account.busy &&
                     !live.active && reconnect == nil {
                     Link(
-                        "See who can use Skydive",
+                        "查看 Skydive 使用条件",
                         destination: URL(string:"https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows")!
                     )
                     .font(.subheadline.weight(.semibold))
@@ -748,12 +750,12 @@ struct GlideHome: View {
                 }
                 if let update = live.unreadUpdate {
                     Button(action:openLiveReply) {
-                        Label(update.kind == .help ? "Review help request" : "Read latest reply",
+                        Label(update.kind == .help ? "查看协助请求" : "查看最新回复",
                               systemImage:"envelope.badge.fill")
                     }.buttonStyle(.bordered).padding(.top,10)
                 }
                 if live.active && returnedFromSession && (!alwaysNotify || !live.bannersAvailable) {
-                    Button("Not seeing notifications?") { showNotifications = true }
+                    Button("收不到通知？") { showNotifications = true }
                         .font(.subheadline).padding(.top,8)
                 }
                 if !account.code.isEmpty {
@@ -764,7 +766,7 @@ struct GlideHome: View {
                         copied = true
                         page = ApprovalPage(url:URL(string:"https://auth.openai.com/codex/device")!)
                     } label: {
-                        Label("Copy code & open OpenAI",systemImage:"doc.on.doc")
+                        Label("复制代码并打开 OpenAI",systemImage:"doc.on.doc")
                     }.buttonStyle(.borderedProminent)
                 } else if account.busy || account.checkingAccess {
                     ProgressView().padding(.top,16)
@@ -774,7 +776,7 @@ struct GlideHome: View {
                         if let detail = live.reconnectMessage {
                             Text(detail).font(.subheadline).foregroundStyle(.secondary).padding(.top, 14)
                         }
-                        Text("Reconnecting won’t share your screen or microphone.")
+                        Text("重新连接不会共享屏幕或麦克风。")
                             .font(.footnote).foregroundStyle(ink.opacity(0.67))
                             .multilineTextAlignment(.center).padding(.top,16)
                     } else if !problem.isEmpty { Text(problem).foregroundStyle(.red).padding(.top,16) }
@@ -791,11 +793,11 @@ struct GlideHome: View {
                 }
                 Spacer(minLength:compact ? 16 : 40)
                 if connectedBeforeSetup || resumingSetup {
-                    Label("Your screen and microphone are off.",systemImage:"lock.fill")
+                    Label("当前未共享屏幕和麦克风。",systemImage:"lock.fill")
                         .font(.footnote).foregroundStyle(ink.opacity(0.75)).padding(.bottom,20)
                 }
                 if live.speech.playing {
-                    Button("Stop speaking") { live.speech.interrupt() }.frame(minHeight:44)
+                    Button("停止朗读") { live.speech.interrupt() }.frame(minHeight:44)
                 }
                 if live.active {
                     if live.streaming && live.ownerPrompt == nil {
@@ -840,26 +842,26 @@ struct GlideHome: View {
                     }.buttonStyle(.plain).frame(maxWidth:380)
                     .disabled(account.checkingAccess || needsInitialCheck || (prioritizeVPNCheck && model.checkingVPN))
                     if prioritizeVPNCheck {
-                        Button("Try anyway") { beginSharing(fromShortcut:false) }
+                        Button("仍要尝试") { beginSharing(fromShortcut:false) }
                             .frame(minHeight:44)
                     } else if account.skydiveAccessDenied && !account.checkingAccess && !account.busy {
                         if account.showSessionHelp {
-                            Button("Check access again") { Task { await recheckDeniedAccess() } }
+                            Button("重新检查权限") { Task { await recheckDeniedAccess() } }
                                 .frame(minHeight:44)
                         }
-                        Button("Switch ChatGPT account") {
+                        Button("切换 ChatGPT 账号") {
                             SkyPhoneAnalytics.gate(.blocked, reason:.accessDenied)
                             confirmAccountSwitch = true
                         }.frame(minHeight:44)
                     } else if account.needsAccessDecision && !account.checkingAccess {
                         if account.availability == .unavailable {
-                            Button("Check again") { Task { await checkAccess(.retry) } }
+                            Button("重新检查") { Task { await checkAccess(.retry) } }
                                 .frame(minHeight:44)
                         } else if account.requiresAccessRecheck || account.accessFailure == .unauthorized {
-                            Button("Switch ChatGPT account") { confirmAccountSwitch = true }
+                            Button("切换 ChatGPT 账号") { confirmAccountSwitch = true }
                                 .frame(minHeight:44)
                         } else {
-                            Button("Continue without checking") {
+                            Button("跳过检查并继续") {
                                 account.continueWithoutCheck()
                                 if !canStart { setup = true }
                             }.frame(minHeight:44)
@@ -867,20 +869,20 @@ struct GlideHome: View {
                     }
                 }
                 if !live.active && choosingLogin {
-                    Button("Sign in with a code instead") { startLogin(usingCode:true) }
+                    Button("改用代码登录") { startLogin(usingCode:true) }
                         .font(.subheadline).frame(minHeight:44).padding(.top,8)
                     if canStart {
-                        Button("Test phone control") { localTest = true }.frame(minHeight:44)
+                        Button("测试手机控制") { localTest = true }.frame(minHeight:44)
                     }
                 } else if offerSessionTest {
-                    Button("Test phone control") { self.localTest = true }
+                    Button("测试手机控制") { self.localTest = true }
                         .frame(minHeight:44)
                         .accessibilityIdentifier("session.testPhoneControl")
                 } else if connectedBeforeSetup {
-                    Button("Use a different account") { confirmAccountSwitch = true }.frame(minHeight:44)
+                    Button("使用其他账号") { confirmAccountSwitch = true }.frame(minHeight:44)
                 }
                 if live.streaming {
-                    Label(live.speech.speakerMuted ? "Sharing screen · Microphone paused" : "Sharing screen and microphone with OpenAI",systemImage:"dot.radiowaves.left.and.right")
+                    Label(live.speech.speakerMuted ? "正在共享屏幕 · 麦克风已暂停" : "正在向 OpenAI 共享屏幕和麦克风",systemImage:"dot.radiowaves.left.and.right")
                         .font(.caption).foregroundStyle(ink.opacity(0.75))
                         .frame(maxWidth:.infinity,alignment:.center).padding(.top,14)
                 } else if homeIssue == nil && !live.active && account.signedIn && canStart && reconnect == nil && !account.skydiveAccessDenied && !account.needsAccessDecision {
@@ -944,15 +946,6 @@ struct GlideHome: View {
             traceHomeRoute("warning")
             phoneIssue = .routeChanged
         }
-        .task(id: phase == .active && !live.active) {
-            guard phase == .active, !live.active,
-                  lastUpdateCheck.map({ Date().timeIntervalSince($0) >= 300 }) ?? true else { return }
-            let result = try? await TestFlightUpdate.check(
-                installed: Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String)
-            guard !Task.isCancelled else { return }
-            lastUpdateCheck = Date()
-            updateStatus = result
-        }
         .task(id:account.availability) {
             guard account.availability == .available else {
                 showAccessConfirmation = false
@@ -961,7 +954,7 @@ struct GlideHome: View {
             withAnimation(reduceMotion ? nil : .spring(duration:0.3,bounce:0.18)) {
                 showAccessConfirmation = true
             }
-            AccessibilityNotification.Announcement("Skydive access confirmed").post()
+            AccessibilityNotification.Announcement("已确认 Skydive 权限").post()
             do { try await Task.sleep(for:.seconds(2)) } catch { return }
             withAnimation(reduceMotion ? nil : .easeOut(duration:0.25)) {
                 showAccessConfirmation = false
@@ -1043,13 +1036,13 @@ struct GlideHome: View {
             NavigationStack {
                 ScrollView {
                     VStack(alignment:.leading,spacing:18) {
-                        Text("SkyPhone is an unofficial app. OpenAI may ask you to approve Codex access.")
-                        Text("SkyPhone checks your Skydive access and saves your sign-in in Keychain until you sign out.")
-                        Text("Signing in doesn’t share your screen or turn on your microphone.")
+                        Text("SkyPhone 是非官方应用。OpenAI 可能要求你授权 Codex 访问。")
+                        Text("SkyPhone 会检查 Skydive 权限，并在钥匙串保存登录信息，直到你退出登录。")
+                        Text("登录不会共享屏幕或打开麦克风。")
                     }.frame(maxWidth:.infinity,alignment:.leading).padding(24)
                 }
-                .navigationTitle("About sign-in").navigationBarTitleDisplayMode(.inline)
-                .toolbar { Button("Done") { showSignInDetails = false } }
+                .navigationTitle("关于登录").navigationBarTitleDisplayMode(.inline)
+                .toolbar { Button("完成") { showSignInDetails = false } }
             }.presentationBackground(Color(uiColor:.systemBackground))
             .presentationDetents([.medium,.large])
         }
@@ -1059,10 +1052,10 @@ struct GlideHome: View {
                     Text(verbatim:reply.text).privacySensitive().multilineTextAlignment(.leading)
                         .frame(maxWidth:.infinity,alignment:.leading).padding()
                 }.navigationTitle("SkyPhone").navigationBarTitleDisplayMode(.inline)
-                    .toolbar { Button("Done") { expandedReply = nil } }
+                    .toolbar { Button("完成") { expandedReply = nil } }
                     .safeAreaInset(edge:.bottom) {
                         if live.active {
-                            Button("Stop session") {
+                            Button("结束会话") {
                                 live.stop()
                                 expandedReply = nil
                             }.padding()
@@ -1073,8 +1066,14 @@ struct GlideHome: View {
         .sheet(isPresented:$showNotifications) {
             NavigationStack {
                 SessionNotifications()
-                    .toolbar { Button("Done") { showNotifications = false } }
+                    .toolbar { Button("完成") { showNotifications = false } }
             }.presentationDetents([.medium,.large])
+        }
+        .sheet(isPresented: $initialVoice) {
+            NavigationStack {
+                VoiceSettings(speech: live.speech)
+                    .toolbar { Button("完成") { initialVoice = false } }
+            }.presentationDetents([.large])
         }
         .sheet(isPresented:$settings) {
             SkydiveSettings(updateStatus: updateStatus, model: model, account: account, live: live)
@@ -1108,8 +1107,8 @@ struct GlideHome: View {
         }) { browser in
             ApprovalBrowser(url:browser.url).ignoresSafeArea()
         }
-        .alert("Switch ChatGPT account?",isPresented:$confirmAccountSwitch) {
-            Button("Sign out",role:.destructive) {
+        .alert("切换 ChatGPT 账号？",isPresented:$confirmAccountSwitch) {
+            Button("退出登录",role:.destructive) {
                 do {
                     try account.logout()
                     shortcutConsent = false
@@ -1118,9 +1117,9 @@ struct GlideHome: View {
                     problem = error.localizedDescription
                 }
             }
-            Button("Cancel",role:.cancel) {}
+            Button("取消",role:.cancel) {}
         } message: {
-            Text("Sign out, then connect an account with access to Skydive on ChatGPT.")
+            Text("请先退出，再连接有 Skydive 权限的 ChatGPT 账号。")
         }
         .sheet(isPresented:$explainNotifications) {
             NavigationStack {
@@ -1130,11 +1129,11 @@ struct GlideHome: View {
                 }
             }
         }
-        .alert("Allow sharing from the Start SkyPhone shortcut?",isPresented:$share) {
-            Button("Start listening") { SkyPhoneAnalytics.gate(.consent); shortcutConsent = true; startSession() }
-            Button("Cancel",role:.cancel) { SkyPhoneAnalytics.gate(.blocked, reason:.sharingCancelled) }
+        .alert("允许通过「启动 SkyPhone」快捷指令共享？",isPresented:$share) {
+            Button("开始聆听") { SkyPhoneAnalytics.gate(.consent); shortcutConsent = true; startSession() }
+            Button("取消",role:.cancel) { SkyPhoneAnalytics.gate(.blocked, reason:.sharingCancelled) }
         } message: {
-            Text("Each shortcut run asks you to approve screen sharing. Once approved, OpenAI receives your microphone and entire screen, including visible notifications, until you pause or stop.")
+            Text("每次运行快捷指令都会请求屏幕共享许可。批准后，你的麦克风声音和整个屏幕（包括可见通知）都会共享给 OpenAI，直到你暂停或停止。")
         }
         .onChange(of:SkydiveLaunch.shared.pending,initial:true) { _,_ in handleShortcut() }
         .onChange(of:phase,initial:true) { _, phase in
@@ -1166,7 +1165,7 @@ struct GlideHome: View {
                 if reconnect != nil && startCancellation == nil {
                     startCancellation = .backgrounded
                     if cellularStep == nil && !live.active && problem.isEmpty && recovery == .none {
-                        problem = "Start interrupted. Keep SkyPhone open and tap Start sharing again."
+                        problem = "启动中断。保持 SkyPhone 打开，再点「开始共享」。"
                     }
                 }
                 reconnect?.cancel()
@@ -1214,12 +1213,12 @@ private struct SkydiveSettings: View {
         case .latest:
             HStack(spacing: 4) {
                 Image(systemName: "checkmark").font(.caption2.bold())
-                Text("Latest")
+                Text("已是最新版本")
             }
             .foregroundStyle(.secondary)
         case .update:
             HStack(spacing: 4) {
-                Text("Update")
+                Text("更新")
                 Image(systemName: "arrow.up.right").font(.caption2.bold())
             }
             .foregroundStyle(Color.accentColor)
@@ -1259,69 +1258,72 @@ private struct SkydiveSettings: View {
             Form {
                 if live.streaming {
                     Section {
-                        Label("Sharing screen and microphone with OpenAI",systemImage:"dot.radiowaves.left.and.right")
+                        Label("正在向 OpenAI 共享屏幕和麦克风",systemImage:"dot.radiowaves.left.and.right")
                     }
                 }
                 Section {
                     Button { destination = .phone } label: {
-                        settingLabel("Phone control", icon: "iphone", color: .blue, disclosure: true)
+                        settingLabel("手机控制", icon: "iphone", color: .blue, disclosure: true)
                     }
                     .buttonStyle(.plain)
                     .disabled(live.active || account.skydiveAccessDenied || account.needsAccessDecision ||
                               account.needsInitialCheck(returning:returning))
                     Button { destination = .guide } label: {
-                        settingLabel("How to share your screen", icon: "rectangle.on.rectangle", color: .blue, disclosure: true)
+                        settingLabel("如何共享屏幕", icon: "rectangle.on.rectangle", color: .blue, disclosure: true)
                     }.buttonStyle(.plain)
                     NavigationLink {
                         Form {
-                            Section("Set up the Action Button") {
-                                Text("1. Open iPhone Settings and choose Action Button.")
-                                Text("2. Swipe to Shortcut, then tap Choose a Shortcut.")
-                                Text("3. Search for Start SkyPhone and select it.")
+                            Section("设置操作按钮") {
+                                Text("1. 打开 iPhone 的「设置」，选择「操作按钮」。")
+                                Text("2. 滑到「快捷指令」，点「选取快捷指令」。")
+                                Text("3. 搜索并选择「启动 SkyPhone」。")
                             }
                             Section {
-                                Text("Press and hold the Action Button to open SkyPhone. Unlock your iPhone if asked.")
-                                Text("Once set up, this starts sharing your screen and microphone with OpenAI. The shortcut asks for confirmation the first time.")
+                                Text("长按操作按钮可打开 SkyPhone。若有提示，请先解锁 iPhone。")
+                                Text("设置后将开始向 OpenAI 共享屏幕和麦克风。首次运行快捷指令时需要确认。")
                             }
-                        }.navigationTitle("Action Button")
+                        }.navigationTitle("操作按钮")
                     } label: {
-                        settingLabel("Action Button", icon: "button.vertical.left.press", color: .indigo)
+                        settingLabel("操作按钮", icon: "button.vertical.left.press", color: .indigo)
                     }
                     Button { destination = .usage } label: {
-                        settingLabel("Usage & history", icon: "chart.bar.fill", color: .teal, disclosure: true)
+                        settingLabel("用量与历史", icon: "chart.bar.fill", color: .teal, disclosure: true)
                     }
                     .buttonStyle(.plain)
                 } header: {
-                    Text("General")
+                    Text("通用")
                 } footer: {
                     if live.active {
-                        Text("Stop the session to use phone control, run device tests, or sign out.")
+                        Text("请先结束会话，再设置手机控制、测试设备或退出登录。")
                     }
                 }
                 Section {
+                    NavigationLink { VoiceSettings(speech: live.speech) } label: {
+                        settingLabel("语音回复", icon: "speaker.wave.2.fill", color: .indigo)
+                    }.disabled(live.active)
                     NavigationLink { SessionNotifications() } label: {
-                        settingLabel("Notifications", icon: "bell.fill", color: .red)
+                        settingLabel("通知", icon: "bell.fill", color: .red)
                     }
                     NavigationLink { MicrophoneCheck() } label: {
-                        settingLabel("Test microphone", icon: "mic.fill", color: .pink)
+                        settingLabel("测试麦克风", icon: "mic.fill", color: .pink)
                     }
                     .disabled(live.active)
                     Button { destination = .tapCheck } label: {
-                        settingLabel("Test phone control", icon: "iphone.gen3.radiowaves.left.and.right", color: .blue, disclosure: true)
+                        settingLabel("测试手机控制", icon: "iphone.gen3.radiowaves.left.and.right", color: .blue, disclosure: true)
                     }
                     .buttonStyle(.plain)
                     .disabled(live.active)
                 } header: {
-                    Text("Device checks")
+                    Text("设备检查")
                 } footer: {
-                    Text("Test screen capture and one tap inside SkyPhone over the local VPN. No ChatGPT session is started.")
+                    Text("通过本机 VPN 在 SkyPhone 内测试截屏和一次点击，不会启动 ChatGPT 会话。")
                 }
-                Section("Clipboard") {
-                    Text("To paste longer text or emoji, SkyPhone saves what you copied briefly on this iPhone. It tries to put it back unless you copy something new.")
+                Section("剪贴板") {
+                    Text("粘贴长文本或表情符号时，SkyPhone 会在本机短暂保存剪贴板内容。如果你没复制新内容，应用会尝试还原。")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
-                Section("Advanced") {
+                Section("高级") {
                     NavigationLink {
                         TrojanSettings {
                             if model.chatGPTUnreachable { model.checkVPNReachability() }
@@ -1330,26 +1332,26 @@ private struct SkydiveSettings: View {
                             }
                         }
                     } label: {
-                        settingLabel("Automatic proxy", icon: "network", color: .teal)
+                        settingLabel("自动代理", icon: "network", color: .teal)
                     }
                     .disabled(live.active || account.busy || account.checkingAccess)
                 }
                 if account.signedIn {
                     if shortcutConsent {
                         Section {
-                            Button("Ask next time I use the shortcut") { shortcutConsent = false }
+                            Button("下次使用快捷指令时询问") { shortcutConsent = false }
                         } footer: {
-                            Text("This only affects the Start SkyPhone shortcut. You still approve screen sharing each time.")
+                            Text("此设置只影响「启动 SkyPhone」快捷指令。每次共享屏幕仍需你批准。")
                         }
                     }
                     Section {
-                        Button("Sign out",role:.destructive) { confirmSignOut = true }
+                        Button("退出登录",role:.destructive) { confirmSignOut = true }
                             .disabled(live.active)
                     }
                 }
                 if !configuredReviewCode.isEmpty && !account.signedIn {
-                    Section("Help") {
-                        Button("Enter review code") {
+                    Section("帮助") {
+                        Button("输入审核码") {
                             reviewCode = ""
                             enteringReviewCode = true
                         }
@@ -1357,13 +1359,13 @@ private struct SkydiveSettings: View {
                 }
                 Section {
                     Link(destination: SetupJourney.troubleshootingGuide) {
-                        settingLabel("Troubleshooting", icon: "questionmark.circle.fill", color: .blue)
+                        settingLabel("故障排查", icon: "questionmark.circle.fill", color: .blue)
                     }
                     if let endpoint = SendFeedback.endpoint {
                         NavigationLink {
                             SendFeedback(endpoint: endpoint, pairingSummary: model.pairingSummary)
                         } label: {
-                            settingLabel("Send Feedback", icon: "bubble.left.fill", color: .indigo)
+                            settingLabel("发送反馈", icon: "bubble.left.fill", color: .indigo)
                         }
                     }
                 }
@@ -1374,28 +1376,16 @@ private struct SkydiveSettings: View {
                         Link(destination: URL(string: "https://skyphone.anandxyz.chatgpt.site/")!) {
                             HStack(spacing: 6) {
                                 Image("SkydiveMark").resizable().frame(width: 18, height: 18)
-                                Text("SkyPhone").fontWeight(.semibold)
+                                Text("SkyPhone 中文版").fontWeight(.semibold)
                                 Image(systemName: "arrow.up.right").font(.caption2.bold())
                             }
                             .frame(minHeight: 44)
                             .contentShape(Rectangle())
                         }
                         .buttonStyle(.borderless)
-                        .accessibilityLabel("SkyPhone website")
-                        Link(destination: TestFlightUpdate.invitation) {
-                            let versionText = Text("Version \(version) · Build \(build)")
-                                .foregroundStyle(.secondary)
-                            ViewThatFits(in: .horizontal) {
-                                HStack(spacing: 12) { versionText; buildStatus }
-                                    .fixedSize(horizontal: true, vertical: false)
-                                VStack(spacing: 4) { versionText; buildStatus }
-                            }
-                            .frame(minHeight: 44)
-                            .contentShape(Rectangle())
-                        }
-                        .buttonStyle(.borderless)
-                        .accessibilityHint("Opens SkyPhone in TestFlight")
-                        Text("An unofficial client for personal use.")
+                        .accessibilityLabel("SkyPhone 网站")
+                        Text("版本 \(version) · 构建 \(build) · 简体中文")
+                        Text("供个人使用的非官方汉化版。")
                     }
                     .font(.footnote)
                     .foregroundStyle(.secondary)
@@ -1410,8 +1400,8 @@ private struct SkydiveSettings: View {
                     .background(Color(uiColor: .systemGroupedBackground))
                     .ignoresSafeArea()
             }
-            .navigationTitle("Settings")
-            .toolbar { Button("Done") { dismiss() } }
+            .navigationTitle("设置")
+            .toolbar { Button("完成") { dismiss() } }
             .sheet(item:$destination) { item in
                 switch item {
                 case .phone: NavigationStack { PhoneSetup(model:model, onConnectionVerified:live.clearSharingTimeout) }
@@ -1421,10 +1411,10 @@ private struct SkydiveSettings: View {
                 case .guide: SharingGuide()
                 }
             }
-            .alert("Enter review code",isPresented:$enteringReviewCode) {
-                SecureField("Review code",text:$reviewCode)
+            .alert("输入审核码",isPresented:$enteringReviewCode) {
+                SecureField("审核码",text:$reviewCode)
                     .keyboardType(.asciiCapable)
-                Button("Open demo") {
+                Button("打开演示") {
                     if reviewCode.trimmingCharacters(in:.whitespacesAndNewlines) == configuredReviewCode {
                         destination = .reviewerDemo
                     } else {
@@ -1432,20 +1422,20 @@ private struct SkydiveSettings: View {
                     }
                     reviewCode = ""
                 }
-                Button("Cancel",role:.cancel) { reviewCode = "" }
+                Button("取消",role:.cancel) { reviewCode = "" }
             }
-            .alert("Incorrect review code",isPresented:$incorrectReviewCode) {
-                Button("OK",role:.cancel) {}
+            .alert("审核码错误",isPresented:$incorrectReviewCode) {
+                Button("好",role:.cancel) {}
             }
-            .confirmationDialog("Sign out of SkyPhone?",isPresented:$confirmSignOut,titleVisibility:.visible) {
-                Button("Sign out",role:.destructive) {
+            .confirmationDialog("退出 SkyPhone？",isPresented:$confirmSignOut,titleVisibility:.visible) {
+                Button("退出登录",role:.destructive) {
                     do { try account.logout(); shortcutConsent = false; dismiss() }
                     catch { logoutError = true }
                 }
             }
-            .alert("Couldn’t sign out",isPresented:$logoutError) {
-                Button("OK",role:.cancel) {}
-            } message: { Text("Unlock your iPhone and try again.") }
+            .alert("无法退出登录",isPresented:$logoutError) {
+                Button("好",role:.cancel) {}
+            } message: { Text("请解锁 iPhone 后重试。") }
         }
         .multilineTextAlignment(.leading)
     }
@@ -1462,8 +1452,8 @@ private struct RunDetails: View {
     @State private var confirmDelete = false
 
     private func label(_ index: Int) -> String {
-        let stamp = history[index].startedAt?.formatted(date:.abbreviated,time:.standard) ?? "Earlier run"
-        return index == 0 ? "Latest · " + stamp : stamp
+        let stamp = history[index].startedAt?.formatted(date:.abbreviated,time:.standard) ?? "以往会话"
+        return index == 0 ? "最近一次 · " + stamp : stamp
     }
     @Environment(\.dismiss) private var dismiss
     @State private var failed = false
@@ -1472,140 +1462,140 @@ private struct RunDetails: View {
         NavigationStack {
             List {
                 if account.signedIn {
-                    Section("Account usage") {
+                    Section("账号用量") {
                         if let usage {
                             ForEach(usage.windows.indices,id:\.self) { i in
                                 let window = usage.windows[i]
                                 VStack(alignment:.leading,spacing:5) {
-                                    LabeledContent(window.label,value:window.remaining + " left")
+                                    LabeledContent(window.label,value:"剩余 " + window.remaining)
                                     ProgressView(value:100-window.used_percent,total:100)
-                                    Text("Resets " + Date(timeIntervalSince1970:Double(window.reset_at)).formatted(date:.abbreviated,time:.shortened))
+                                    Text("重置时间 " + Date(timeIntervalSince1970:Double(window.reset_at)).formatted(date:.abbreviated,time:.shortened))
                                         .font(.caption).foregroundStyle(.secondary)
                                 }
                             }
                         } else if loading { ProgressView() }
-                        else { Text("Account limits unavailable. Pull down to retry.") }
+                        else { Text("无法查看账号限额，请下拉重试。") }
                     }
                 }
                 if history.indices.contains(selected) {
                     let run = history[selected]
-                    Section("Session history") {
-                        Picker("Run",selection:$selected) {
+                    Section("会话历史") {
+                        Picker("会话",selection:$selected) {
                             ForEach(history.indices,id:\.self) { i in Text(label(i)).tag(i) }
                         }.pickerStyle(.navigationLink)
-                        if let build = run.build { LabeledContent("Build",value:build) }
-                        LabeledContent("Actions delivered",value:String(run.accepted))
-                        LabeledContent("Commands declined",value:String(run.declined))
+                        if let build = run.build { LabeledContent("构建版本",value:build) }
+                        LabeledContent("已执行操作",value:String(run.accepted))
+                        LabeledContent("已拒绝指令",value:String(run.declined))
                         let helps = run.actions.filter { $0.notice == .help }
                         if let last = helps.last {
                             let resumed = run.actions.contains { $0.atMs > last.atMs && $0.result == .accepted }
-                            LabeledContent("Help shown",value:String(helps.count))
-                            LabeledContent("Input after last Help",value:resumed ? "Yes" : "None")
+                            LabeledContent("协助提示",value:String(helps.count))
+                            LabeledContent("协助后的输入",value:resumed ? "是" : "无")
                         }
                         if let last = run.performance?.lastInputMs {
-                            LabeledContent("Time after last input",value:String(format:"%.1f s",Double(max(0,run.durationMs-last))/1000))
+                            LabeledContent("距上次输入",value:String(format:"%.1f 秒",Double(max(0,run.durationMs-last))/1000))
                         }
                         if let timeouts = run.performance?.navigationTimeouts {
-                            LabeledContent("Screen update timeouts",value:String(timeouts))
+                            LabeledContent("画面更新超时",value:String(timeouts))
                         }
                     }
 
                     Section {
-                        LabeledContent("Time sharing",value:"\(run.sharingMs/1000) s")
+                        LabeledContent("共享时长",value:"\(run.sharingMs/1000) 秒")
                         if let changes = run.usageChange, !changes.isEmpty {
                             ForEach(changes.indices,id:\.self) { i in
                                 let change = changes[i]
-                                let label = change.seconds == 604800 ? "Weekly" : "\(change.seconds/3600) hour"
-                                LabeledContent(label,value:change.points == 0 ? "No visible change" : String(format:"%.2f%% used",change.points))
+                                let label = change.seconds == 604800 ? "每周" : "\(change.seconds/3600) 小时"
+                                LabeledContent(label,value:change.points == 0 ? "无明显变化" : String(format:"已用 %.2f%%",change.points))
                             }
-                        } else if measuring && selected == 0 { Text("Checking account change…").foregroundStyle(.secondary) }
-                        else { Text("No comparable usage readings yet.").foregroundStyle(.secondary) }
-                    } header: { Text("Estimated usage") }
-                    footer: { Text("Based on account changes during the run. Other sessions, rounding and delayed updates can affect this estimate.") }
+                        } else if measuring && selected == 0 { Text("正在检查用量变化…").foregroundStyle(.secondary) }
+                        else { Text("暂无可比较的用量数据。").foregroundStyle(.secondary) }
+                    } header: { Text("估计用量") }
+                    footer: { Text("根据会话期间的账号变化估算。其他会话、四舍五入和更新延迟都可能影响结果。") }
 
                     if let perf = run.performance {
                         Section {
                             if let span = perf.inputSpanMs {
-                                LabeledContent("First to last input",value:String(format:"%.2f s",Double(span)/1000))
+                                LabeledContent("首次至末次输入",value:String(format:"%.2f 秒",Double(span)/1000))
                             }
                             if let frames = perf.navigationFrames, frames > 0 {
-                                LabeledContent("Screen update after navigation",value:"\((perf.navigationDelayMs ?? 0)/frames) ms avg")
+                                LabeledContent("导航后画面更新",value:"平均 \((perf.navigationDelayMs ?? 0)/frames) 毫秒")
                             }
                             if let packets = perf.audioPackets {
-                                LabeledContent("Audio packets sent",value:String(packets))
-                                LabeledContent("Video packets sent",value:String(perf.videoPackets ?? 0))
+                                LabeledContent("已发音频包",value:String(packets))
+                                LabeledContent("已发视频包",value:String(perf.videoPackets ?? 0))
                                 if let signal = perf.signalDetected {
-                                    LabeledContent("WebRTC signal",value:signal ? "Detected" : "Silent")
+                                    LabeledContent("WebRTC 信号",value:signal ? "检测到声音" : "静音")
                                 }
                                 if let signal = perf.microphoneSignal {
-                                    LabeledContent("Microphone signal",value:signal ? "Detected" : "Silent")
+                                    LabeledContent("麦克风信号",value:signal ? "检测到声音" : "静音")
                                 }
                                 if let count = perf.audioRestarts {
-                                    LabeledContent("Microphone retries",value:String(count))
+                                    LabeledContent("麦克风重试次数",value:String(count))
                                 }
                             }
                             if let taps = perf.tapFrames, taps > 0 {
-                                LabeledContent("Screen update after tap",value:"\((perf.tapDelayMs ?? 0)/taps) ms avg")
+                                LabeledContent("点击后画面更新",value:"平均 \((perf.tapDelayMs ?? 0)/taps) 毫秒")
                             }
                             if let moving = perf.movingFrames {
-                                LabeledContent("Moving frames held back",value:String(moving))
+                                LabeledContent("暂缓的动态画面",value:String(moving))
                             }
                             if let hits = perf.settleLimitHits {
-                                LabeledContent("Scroll waits reaching 2 seconds",value:String(hits))
+                                LabeledContent("滚动等待达 2 秒",value:String(hits))
                             }
-                            LabeledContent("Stale commands blocked",value:String(run.actions.filter { $0.result == .oldView }.count))
-                            LabeledContent("Command batches",value:String(perf.batches))
-                            LabeledContent("Waiting for frames",value:"\(perf.frameWaitMs) ms")
-                            LabeledContent("Wait commands",value:String(format:"%.2f s",Double(perf.sleepMs)/1000))
-                            LabeledContent("Average frame processing",value:"\(perf.renderMs/max(1,perf.rendered)) ms")
-                            LabeledContent("Duplicate frames skipped",value:String(perf.skipped))
-                        } header: { Text("Performance") }
-                        footer: { Text("Frame processing includes resizing and duplicate checks. Input timing excludes startup and the final voice reply.") }
+                            LabeledContent("已拦截过期指令",value:String(run.actions.filter { $0.result == .oldView }.count))
+                            LabeledContent("指令批次",value:String(perf.batches))
+                            LabeledContent("等待画面",value:"\(perf.frameWaitMs) 毫秒")
+                            LabeledContent("等待指令",value:String(format:"%.2f 秒",Double(perf.sleepMs)/1000))
+                            LabeledContent("平均每帧处理时间",value:"\(perf.renderMs/max(1,perf.rendered)) 毫秒")
+                            LabeledContent("已跳过重复帧",value:String(perf.skipped))
+                        } header: { Text("性能") }
+                        footer: { Text("画面处理包括缩放和查重。输入计时不含启动和最后的语音回复。") }
                     }
-                    Section("Session") {
-                        LabeledContent("End reason",value:run.end?.rawValue ?? "Incomplete report")
+                    Section("会话详情") {
+                        LabeledContent("结束原因",value:run.end.map { ReportText.label($0.rawValue) } ?? "报告不完整")
                         if let code = run.serviceCode {
-                            LabeledContent("Service error",value:code)
+                            LabeledContent("服务错误",value:code)
                             if let matched = run.errorReferencesLastReply {
-                                LabeledContent("Error references last reply",value:matched ? "Yes" : "No")
+                                LabeledContent("错误涉及上一条回复",value:matched ? "是" : "否")
                             }
                             if let ms = run.errorAfterReplyMs {
-                                LabeledContent(ms < 0 ? "Error before reply" : "Error after reply",value:"\(abs(ms)) ms")
+                                LabeledContent(ms < 0 ? "回复前出错" : "回复后出错",value:"\(abs(ms)) 毫秒")
                             }
-                            if let ms = run.errorQueueMs { LabeledContent("Error queued",value:"\(ms) ms") }
+                            if let ms = run.errorQueueMs { LabeledContent("错误排队时间",value:"\(ms) 毫秒") }
                         }
-                        LabeledContent("Duration",value:"\(run.durationMs/1000) s")
-                        if let ms = run.phoneSetupMs { LabeledContent("Phone setup",value:"\(ms) ms") }
-                        if let ms = run.firstSoundMs { LabeledContent("Start to first sound",value:"\(ms) ms") }
-                        if let ms = run.connectionMs { LabeledContent("Live connection",value:"\(ms) ms") }
-                        LabeledContent("Audio interruptions",value:String(run.interruptions))
-                        LabeledContent("Screen frames per second",value:String(format:"%.1f",run.fps))
-                        LabeledContent("Average frame age",value:"\(run.meanFrameAgeMs) ms")
-                        LabeledContent("Control stalls",value:String(run.stalls))
+                        LabeledContent("时长",value:"\(run.durationMs/1000) 秒")
+                        if let ms = run.phoneSetupMs { LabeledContent("手机设置",value:"\(ms) 毫秒") }
+                        if let ms = run.firstSoundMs { LabeledContent("启动至首次收音",value:"\(ms) 毫秒") }
+                        if let ms = run.connectionMs { LabeledContent("实时连接",value:"\(ms) 毫秒") }
+                        LabeledContent("音频中断",value:String(run.interruptions))
+                        LabeledContent("屏幕帧率",value:String(format:"%.1f",run.fps))
+                        LabeledContent("平均画面延迟",value:"\(run.meanFrameAgeMs) 毫秒")
+                        LabeledContent("控制停顿",value:String(run.stalls))
                     }
-                    Section("Timeline · newest first") {
-                        if run.omitted > 0 { Text("\(run.omitted) earlier events omitted") }
+                    Section("时间线 · 从新到旧") {
+                        if run.omitted > 0 { Text("已省略此前 \(run.omitted) 条事件") }
                         ForEach(run.actions.indices.reversed(),id:\.self) { i in
                             let action = run.actions[i]
                             RunEventRow(action:action)
                         }
                     }
                     Section {
-                        Button("Delete history",role:.destructive) { confirmDelete = true }
-                            .confirmationDialog("Delete all local session reports?",isPresented:$confirmDelete,titleVisibility:.visible) {
-                                Button("Delete all reports",role:.destructive) {
+                        Button("删除历史",role:.destructive) { confirmDelete = true }
+                            .confirmationDialog("删除本机所有会话报告？",isPresented:$confirmDelete,titleVisibility:.visible) {
+                                Button("删除所有报告",role:.destructive) {
                                     do { try diagnostics.delete(); dismiss() } catch { failed = true }
                                 }
                             }
-                        if failed { Text("Couldn’t delete the report.") }
+                        if failed { Text("无法删除报告。") }
                     } footer: {
-                        Text("The last 20 runs stay on this iPhone. Reports contain timing and action categories, never screenshots, audio, typed text or replies.")
+                        Text("最近 20 次会话报告保存在本机。仅记录时间和操作类别，不包含截图、音频、输入内容或回复。")
                     }
                 } else {
-                    Text("No report yet. Your next live session will save a report here.")
+                    Text("暂无报告。下次实时会话的报告会保存在这里。")
                 }
             }
-            .navigationTitle("Usage & history")
+            .navigationTitle("用量与历史")
             .task {
                 history = diagnostics.history()
                 usage = await account.usage()
@@ -1615,7 +1605,7 @@ private struct RunDetails: View {
                 measuring = false
             }
             .refreshable { usage = await account.usage() }
-            .toolbar { Button("Done") { dismiss() } }
+            .toolbar { Button("完成") { dismiss() } }
         }
     }
 }
@@ -1625,21 +1615,21 @@ private struct RunEventRow: View {
     var body: some View {
         VStack(alignment:.leading,spacing:4) {
             HStack {
-                Text(action.notice?.rawValue.capitalized ?? action.kind.rawValue.capitalized)
+                Text(ReportText.label(action.notice?.rawValue ?? action.kind.rawValue))
                     .font(.subheadline.weight(.medium))
-                if let scroll = action.scroll { Text(scroll.rawValue).font(.caption) }
+                if let scroll = action.scroll { Text(ReportText.label(scroll.rawValue)).font(.caption) }
                 Spacer()
-                Text(String(format:"%.2f s",Double(action.atMs)/1000)).monospacedDigit()
+                Text(String(format:"%.2f 秒",Double(action.atMs)/1000)).monospacedDigit()
             }
             if action.notice == nil {
-                Text("\(action.resultLabel) · \(action.durationMs) ms")
+                Text("\(ReportText.label(action.resultLabel)) · \(action.durationMs) 毫秒")
                 if let link = action.link { Text(link.label) }
                 if let pickup = action.pickupMs, let service = action.serviceMs {
-                    Text("Pickup \(pickup) ms · App service \(service) ms")
+                    Text("等待接收 \(pickup) 毫秒 · 应用服务 \(service) 毫秒")
                 }
-                if let ms = action.screenMs { Text("Screen updated in \(ms) ms") }
-                if action.timedOut == true { Text("Screen update timed out").foregroundStyle(.orange) }
-                if let delay = action.queueMs, delay > 0 { Text("Queued for \(delay) ms") }
+                if let ms = action.screenMs { Text("画面在 \(ms) 毫秒后更新") }
+                if action.timedOut == true { Text("画面更新超时").foregroundStyle(.orange) }
+                if let delay = action.queueMs, delay > 0 { Text("排队 \(delay) 毫秒") }
             }
         }.font(.caption).foregroundStyle(.secondary)
     }
@@ -1649,13 +1639,13 @@ private extension DiscoveryIssue {
     var phoneTestGuidance: String {
         switch self {
         case .verificationFailed:
-            "SkyPhone found your iPhone but couldn’t verify the connection. Connect to Wi-Fi, keep your iPhone unlocked and tap Run test."
+            "已发现 iPhone，但无法验证连接。请连接 Wi-Fi，保持解锁并点「运行测试」。"
         case .verificationRejected:
-            "Your iPhone rejected the saved pairing. Open Phone control in SkyPhone Settings to pair again."
+            "iPhone 拒绝了已保存的配对。请在设置的「手机控制」中重新配对。"
         case .noResponse:
-            "Your iPhone didn’t respond. Check Wi-Fi and Developer Mode, then tap Run test."
+            "iPhone 未响应，请检查 Wi-Fi 和开发者模式，再点「运行测试」。"
         case .localNetworkDenied:
-            "Turn on Local Network for SkyPhone in Settings, then tap Run test."
+            "在设置中允许 SkyPhone 使用本地网络，再点「运行测试」。"
         case .browserStopped, .vpnDisconnected:
             guidance
         }
@@ -1698,11 +1688,11 @@ private struct PhoneTapCheck: View {
                     }
                     .animation(reduceMotion ? nil : .spring(duration: 0.4, bounce: 0.3), value: passed)
                     VStack(spacing: 8) {
-                        Text(passed ? "Test passed" : "Check screen and touch")
+                        Text(passed ? "测试通过" : "检查屏幕与触控")
                             .font(.title.bold())
                         if !passed && (running || status.isEmpty) {
-                            Text(running ? "SkyPhone reads this code automatically. There’s nothing to enter."
-                                         : "Keep your iPhone upright. SkyPhone will tap the logo once. Don’t tap it yourself.")
+                            Text(running ? "SkyPhone 会自动读取代码，无需输入。"
+                                         : "保持 iPhone 竖直，SkyPhone 会自动点击图标一次，请勿手动点击。")
                                 .foregroundStyle(.secondary)
                         }
                     }
@@ -1724,14 +1714,14 @@ private struct PhoneTapCheck: View {
             }
             .safeAreaInset(edge: .bottom) {
                 VStack(spacing: 12) {
-                    Text("Screen capture stays on this iPhone. This test uses the local VPN without starting ChatGPT.")
+                    Text("截屏仅保留在本机。本测试使用本机 VPN，不会启动 ChatGPT。")
                         .foregroundStyle(.secondary).font(.footnote)
                     Button {
                         passed = false
                         interrupted = false
                         running = true
                     } label: {
-                        Text(running ? "Testing…" : (passed ? "Run again" : "Run test"))
+                        Text(running ? "测试中…" : (passed ? "重新测试" : "运行测试"))
                             .font(.headline).frame(maxWidth: .infinity, minHeight: 56)
                             .foregroundStyle(.white)
                             .background(Color(red: 0.14, green: 0.35, blue: 0.88), in: RoundedRectangle(cornerRadius: 20))
@@ -1746,9 +1736,9 @@ private struct PhoneTapCheck: View {
             }
             .background(LinearGradient(colors: [.cyan.opacity(0.12), .blue.opacity(0.06), .clear],
                                         startPoint: .top, endPoint: .bottom).ignoresSafeArea())
-            .navigationTitle("Test phone control")
+            .navigationTitle("测试手机控制")
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { Button("Done") { dismiss() }.disabled(running) }
+            .toolbar { Button("完成") { dismiss() }.disabled(running) }
             .inlineVPNChoice(vpnChoice)
         }
         .interactiveDismissDisabled(running)
@@ -1768,14 +1758,14 @@ private struct PhoneTapCheck: View {
         enum TapCheckError: Error { case noFrame }
         defer { running = false }
         guard !model.testing, !model.pairing, !model.closing, model.agentRun?.active != true else {
-            status = "Finish the current session before testing."
+            status = "请先结束当前会话再测试。"
             return
         }
         SkyPhoneAnalytics.tapCheck("started")
         defer { SkyPhoneAnalytics.tapCheck(passed ? "verified" : (interrupted ? "interrupted" : "failed")) }
         let verificationPhone = recovery == .verification ? lastPhone : nil
         let previousStart = model.localConnection.manualStartGeneration
-        status = "Connecting to this iPhone…"
+        status = "正在连接此 iPhone…"
         do {
             try await model.restorePhone(confirmSwitch:vpnChoice.confirm)
             try Task.checkCancellation()
@@ -1797,7 +1787,7 @@ private struct PhoneTapCheck: View {
                       let received = model.latestFrame?.metadata.receivedAt, received > start else {
                     throw TapCheckError.noFrame
                 }
-                status = "Checking screen and touch…"
+                status = "正在检查屏幕与触控…"
                 model.runSelfTap(target: target)
                 while model.testing && !interrupted && ContinuousClock.now < deadline {
                     try await Task.sleep(for: .milliseconds(50))
@@ -1807,7 +1797,7 @@ private struct PhoneTapCheck: View {
                       model.lastSelfTapBlocker == "markerNotFound" else { break }
             }
             if model.testing {
-                status = "The check timed out. No tap was verified."
+                status = "检查超时，未能确认点击。"
             } else if model.selfTapPassed {
                 // A voluntary test can resolve the same phone's failed verification.
                 // Never dismiss a newer pairing or VPN request.
@@ -1818,20 +1808,20 @@ private struct PhoneTapCheck: View {
                     recovery = .none
                 }
                 passed = true
-                status = "Screen and touch verified inside SkyPhone. Other apps haven’t been tested."
+                status = "已验证 SkyPhone 内的屏幕与触控，尚未测试其他应用。"
             } else if model.lastSelfTapBlocker == "markerNotFound" {
-                status = "Couldn’t read the test code. No tap was sent. Try again."
+                status = "无法读取测试代码，尚未点击。请重试。"
             } else {
-                status = model.lastSelfTapBlocker == nil ? "Couldn’t verify a tap. Try again." : model.message
+                status = model.lastSelfTapBlocker == nil ? "无法确认点击，请重试。" : model.message
             }
         } catch is CancellationError {
-            status = "Check interrupted. Keep SkyPhone open and try again."
+            status = "检查中断。请保持 SkyPhone 打开并重试。"
         } catch TapCheckError.noFrame {
-            status = "No new screen image arrived. Keep SkyPhone open and try again."
+            status = "未收到新画面，请保持 SkyPhone 打开并重试。"
         } catch let issue as DiscoveryIssue {
             status = issue.phoneTestGuidance
         } catch {
-            status = "Couldn’t connect. Check Phone control and try again."
+            status = "无法连接。请检查手机控制后重试。"
         }
         model.cancelSelfTap()
         if !model.closing { await model.stop() }

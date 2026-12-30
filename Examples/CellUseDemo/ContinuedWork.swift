@@ -1,3 +1,4 @@
+// SkyPhone 中文版：修改界面文字与本机提示。
 @preconcurrency import BackgroundTasks
 import Foundation
 import Observation
@@ -122,7 +123,7 @@ final class ContinuedWork {
             return
         }
         let request = BGContinuedProcessingTaskRequest(identifier: id,
-            title: "cell-use", subtitle: "Checking 60 screen images")
+            title: "cell-use", subtitle: "正在检查 60 帧画面")
         request.strategy = .fail
         timeout = Task { [weak self] in
             do { try await Task.sleep(for: .seconds(10)) } catch { return }
@@ -152,7 +153,7 @@ final class ContinuedWork {
         snapshot.inputPlan = plan
         snapshot.requiresSelectedInput = true
         task.progress.totalUnitCount = Int64(progress.totalUnits)
-        task.updateTitle("cell-use", subtitle: plan == "twoTapSequence" ? "60 images plus a two-tap sequence" : "60 images plus a delayed tap and after-image")
+        task.updateTitle("cell-use", subtitle: plan == "twoTapSequence" ? "60 帧画面和两次连续点击" : "60 帧画面、一次延迟点击及点击后的画面")
         return true
     }
 
@@ -179,7 +180,7 @@ final class ContinuedWork {
         snapshot.resolvedAgentDecisions = agentProgress.resolvedDecisions
         snapshot.agentRunnerCompleted = agentProgress.runnerCompleted
         publishProgress(task, completed: agentProgress.completedUnits, total: agentProgress.totalUnits)
-        task.updateTitle("cell-use", subtitle: "Images \(min(agentProgress.completedImages, agentProgress.targetImages))/60; decisions \(agentProgress.resolvedDecisions)/4")
+        task.updateTitle("cell-use", subtitle: "画面 \(min(agentProgress.completedImages, agentProgress.targetImages))/60，判断 \(agentProgress.resolvedDecisions)/4")
     }
 
     private func publishProgress(_ task: BGContinuedProcessingTask, completed: Int, total: Int) {
@@ -204,7 +205,7 @@ final class ContinuedWork {
         snapshot.completedImages = progress.completedImages
         snapshot.selectedInputFinished = progress.selectedInputFinished
         publishProgress(task, completed: progress.completedUnits, total: progress.totalUnits)
-        let detail = progress.requiresSelectedInput ? "\(snapshot.completedImages) images; input plan \(progress.selectedInputFinished ? "captured" : "pending")" : "Checked \(snapshot.completedImages) of 60 images"
+        let detail = progress.requiresSelectedInput ? "已采集 \(snapshot.completedImages) 帧，输入计划：\(progress.selectedInputFinished ? "captured" : "pending")" : "已检查 \(snapshot.completedImages)/60 帧"
         task.updateTitle("cell-use", subtitle: detail)
         return progress.complete
     }

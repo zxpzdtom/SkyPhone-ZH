@@ -1,3 +1,36 @@
+# SkyPhone 中文版 · 小火箭专用
+
+用中文提问、听取回答，或通过语音操作 iPhone。此分支基于 [SkyPhone 0.30.0（122）](https://github.com/anandx/skydive-ios/tree/2f957e9a3b7a6e0a7d97584fbb6cbc2edb5c5605) 开发，当前为非官方中文试用版，构建号 **123**。
+
+**[中文使用与构建说明](中文使用说明.md)** · [上游项目](https://github.com/anandx/skydive-ios) · [开源许可证](LICENSE) · [第三方声明](THIRD_PARTY_NOTICES.md)
+
+<p>
+  <img src="Docs/zh-Hans/home.png" width="232" alt="中文版登录首页">
+  <img src="Docs/zh-Hans/voice.png" width="232" alt="选择中文声音与设置晓晓">
+</p>
+
+## 中文版功能
+
+- 登录、配对、共享、通知、实时活动和常见错误提示均提供简体中文界面。
+- 可用 iPhone 本机语音，或由手机直连 Azure Speech 朗读晓晓高清普通话。默认使用美国东部区域和 1.05 倍语速。其他支持的区域可在高级设置中选择。
+- 沿用小火箭提供的本机路由，不创建或替换系统 VPN。请确认已启用「包含路由 10.7.0.1/32」。
+- 可与 TestFlight 原版并存。中文版需要单独登录和配对。
+
+## 开始使用
+
+准备运行 iOS 27 的 iPhone、Xcode 27 和有 Skydive 使用权限的 ChatGPT 账号。按[中文说明](中文使用说明.md)准备依赖并生成 `SkyPhoneZH.xcodeproj`，使用自己的开发团队签名。仓库仅提供源码，请勿上传个人签名包、配对文件或密钥。
+
+安装后可先进入 **设置 → 语音回复** 试听。选择晓晓时，在手机上填写自己的 Azure Speech Key，点「保存并试听晓晓」。验证成功会自动开启朗读，Key 保存到该设备的钥匙串。
+
+> **隐私提示**　真实会话会向 OpenAI 共享整个屏幕和麦克风。选择晓晓后，待朗读文字还会发送给微软 Azure，可能产生费用。请留意共享时的通知和敏感内容。
+
+## 项目来源
+
+保留上游项目的 [Apache-2.0 许可证](LICENSE)、[版权说明](NOTICE) 与第三方声明。本项目独立开发，与 OpenAI、Apple、微软及 Shadowrocket 均无隶属关系。
+
+<details>
+<summary>上游英文说明（原版构建流程）</summary>
+
 <div align="center">
   <img src="Examples/CellUseDemo/App.xcassets/AppIcon.appiconset/Skydive.png" width="112" alt="">
   <h1>SkyPhone for iOS</h1>
@@ -156,3 +189,5 @@ The glass test needs a Metal-capable Mac. These checks cover local behavior. Voi
 Built on [cell-use](https://github.com/Raynan00/cell-use/tree/61871a1df2ffe9850c13b599318b6c4e4292daee), [DeviceHub](https://github.com/JaviSoto/device-hub-ios), [idevice](https://github.com/jkcoxson/idevice) and [WebRTC](https://github.com/stasel/WebRTC). The live connection follows [Freefall’s protocol notes](https://github.com/colonelpanic8/freefall/blob/main/docs/protocol.md).
 
 The artwork comes from Skydive in the ChatGPT Mac app. This project is independent of OpenAI. See [LICENSE](LICENSE), [NOTICE](NOTICE) and [third-party notices](THIRD_PARTY_NOTICES.md) for attribution.
+
+</details>

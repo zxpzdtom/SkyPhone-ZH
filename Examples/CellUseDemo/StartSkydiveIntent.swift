@@ -1,3 +1,4 @@
+// SkyPhone 中文版：修改界面文字与本机提示。
 import AppIntents
 import Foundation
 import Observation
@@ -17,8 +18,8 @@ import Observation
 }
 
 struct StartSkydiveIntent: AppIntent {
-    static let title: LocalizedStringResource = "Start SkyPhone"
-    static let description = IntentDescription("Open SkyPhone and start sharing your screen and microphone with OpenAI using your sharing preferences.")
+    static let title: LocalizedStringResource = "启动 SkyPhone"
+    static let description = IntentDescription("打开 SkyPhone，按照你的共享偏好开始向 OpenAI 共享屏幕和麦克风。")
     static var supportedModes: IntentModes { .foreground(.immediate) }
     static var authenticationPolicy: IntentAuthenticationPolicy { .requiresLocalDeviceAuthentication }
 
@@ -33,6 +34,6 @@ struct SkydiveShortcuts: AppShortcutsProvider {
         AppShortcut(intent: StartSkydiveIntent(), phrases: [
             "Start \(.applicationName)",
             "Start a session in \(.applicationName)"
-        ], shortTitle: "Start SkyPhone", systemImageName: "waveform")
+        ], shortTitle: "启动 SkyPhone", systemImageName: "waveform")
     }
 }

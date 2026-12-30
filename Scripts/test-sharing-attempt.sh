@@ -1,4 +1,5 @@
 #!/bin/bash
+# SkyPhone 中文版：校验界面中的简体中文提示。
 set -eu
 cd "$(dirname "$0")/.."
 tmp=$(mktemp -d)
@@ -10,7 +11,7 @@ var startup = SharingAttempt(now: 0)
 precondition(startup.startup(now: 180, active: true, backgrounded: false, capturing: false) == .finish(.sharingPickerTimeout))
 precondition(startup.select(now: 1) && startup.start())
 precondition(startup.startup(now: 2, active: false, backgrounded: true, capturing: true) == .finish(.sharingBackgrounded))
-precondition(GlideReport.End.sharingBackgrounded.sharingMessage.contains("Tap Start sharing"))
+precondition(GlideReport.End.sharingBackgrounded.sharingMessage.contains("点「开始共享」"))
 precondition(startup.startup(now: 2, active: false, backgrounded: false, capturing: true) == .wait)
 precondition(startup.observe(complete: false, at: 3) == .waiting)
 precondition(startup.startup(now: 21, active: true, backgrounded: false, capturing: true) == .finish(.sharingFirstFrameTimeout))

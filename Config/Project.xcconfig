@@ -1,4 +1,5 @@
-PROBE_BUNDLE_ID = com.raynan.celluse
+// SkyPhone 中文版使用独立标识，与原版并存。
+PROBE_BUNDLE_ID = cn.anyask.skyphone.zh
 PROBE_TEAM =
 SKYPHONE_MIXPANEL_TOKEN =
 SKYPHONE_MIXPANEL_REGION = US

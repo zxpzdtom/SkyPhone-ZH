@@ -27,3 +27,8 @@ Apache License, Version 2.0 (see LICENSE).
 SkyPhone adapts OwnerAsk, PhoneSession and SessionNotices from
 https://github.com/PallavAg/mobile-dive/tree/8fcd2f3/iOS/App
 for bounded owner requests, typed answers and notification routing.
+
+SkyPhone Chinese edition (unofficial personal build, 2026)
+Modified from testflight/0.30.0-122 for Simplified Chinese UI and voice replies,
+optional direct Azure Speech integration, independent app identifiers and existing VPN use.
+Upstream copyright and third-party notices remain in effect.

@@ -1,3 +1,4 @@
+// SkyPhone 中文版：修改界面文字与本机提示。
 import ActivityKit
 import SwiftUI
 import WidgetKit
@@ -16,7 +17,7 @@ private struct Badge: View {
                         .overlay(Circle().stroke(.black, lineWidth:1))
                 }
             }
-            .accessibilityLabel(unread ? "SkyPhone, unread update" : "SkyPhone")
+            .accessibilityLabel(unread ? "SkyPhone 有未读消息" : "SkyPhone")
     }
 }
 
@@ -43,7 +44,7 @@ private struct NoteBadge: View {
         Image(systemName:symbol)
             .font(.caption2)
             .foregroundStyle(tint)
-            .accessibilityLabel(note.kind == .help ? "SkyPhone needs help" : "SkyPhone reply")
+            .accessibilityLabel(note.kind == .help ? "SkyPhone 需要协助" : "SkyPhone 回复")
     }
 }
 
@@ -64,7 +65,7 @@ private struct NoteBadge: View {
                     } else if let note = context.state.feedbackNote, note.needsAlert {
                         NotePreview(note:note)
                     } else {
-                        Text(context.state.sharingActive ? "Sharing screen and microphone" : context.state.title)
+                        Text(context.state.sharingActive ? "正在共享屏幕和麦克风" : context.state.title)
                             .font(.subheadline).foregroundStyle(.secondary)
                     }
                 }
@@ -86,7 +87,7 @@ private struct NoteBadge: View {
                                 .frame(width:44,height:44)
                                 .contentShape(Rectangle())
                         }
-                        .accessibilityLabel("Read full reply")
+                        .accessibilityLabel("阅读完整回复")
                     }
                 }
                 DynamicIslandExpandedRegion(.center) {
@@ -121,7 +122,7 @@ private struct NoteBadge: View {
                     } else if let note = context.state.feedbackNote, note.needsAlert {
                         NoteBadge(note:note)
                     } else if context.state.sharingActive {
-                        Image(systemName:"mic.fill").foregroundStyle(.cyan).accessibilityLabel("Listening")
+                        Image(systemName:"mic.fill").foregroundStyle(.cyan).accessibilityLabel("正在聆听")
                     } else if context.state.phase == .ready {
                         Image(systemName:"ellipsis")
                     } else {

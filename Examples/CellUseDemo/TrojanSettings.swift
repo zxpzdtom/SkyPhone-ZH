@@ -1,3 +1,4 @@
+// SkyPhone 中文版：修改界面文字与本机提示。
 import SwiftUI
 
 struct TrojanSettings: View {
@@ -57,7 +58,7 @@ struct TrojanSettings: View {
                 var results: [String] = []
                 for host in ["chatgpt.com", "auth.openai.com"] {
                     try Task.checkCancellation()
-                    feedback = (results + ["Testing " + host + "…"]).joined(separator: "\n")
+                    feedback = (results + ["正在测试 " + host + "…"]).joined(separator: "\n")
                     do {
                         let status = try await TrojanRoute.test(node, host: host)
                         results.append("\(host) · HTTP \(status)")
@@ -77,34 +78,34 @@ struct TrojanSettings: View {
         Form {
             if loadFailed {
                 if UserDefaults.standard.bool(forKey: TrojanVault.enabledKey) {
-                    Button("Turn off Automatic proxy") {
+                    Button("关闭自动代理") {
                         UserDefaults.standard.set(false, forKey: TrojanVault.enabledKey)
                         saved()
                         dismiss()
                     }
                 }
-                Button("Retry loading settings") { load() }
+                Button("重新加载设置") { load() }
             } else {
                 Section {
-                    Toggle("Automatic proxy", isOn: $profile.enabled)
+                    Toggle("自动代理", isOn: $profile.enabled)
                 } footer: {
-                    Text("When enabled, SkyPhone connects on demand for ChatGPT account requests and session setup. Phone control stays local. WebRTC media and the browser sign-in page use their own network paths.")
+                    Text("开启后，SkyPhone 在请求 ChatGPT 账号信息和建立会话时按需连接。手机控制仍在本机完成，WebRTC 音视频和浏览器登录使用各自的网络连接。")
                 }
                 .disabled(testing != nil)
 
                 if profile.enabled {
                     Section {
-                        TextField("Server hostname or IP", text: $profile.host)
+                        TextField("服务器域名或 IP", text: $profile.host)
                             .keyboardType(.URL)
-                        TextField("Port", text: $port).keyboardType(.numberPad)
-                        SecureField("Trojan password", text: $profile.password)
+                        TextField("端口", text: $port).keyboardType(.numberPad)
+                        SecureField("Trojan 密码", text: $profile.password)
                             .textContentType(nil)
-                        TextField("TLS server name (optional)", text: $profile.sni)
+                        TextField("TLS 服务器名称（可选）", text: $profile.sni)
                             .keyboardType(.URL)
                     } header: {
-                        Text("Trojan · TCP over TLS")
+                        Text("Trojan · 基于 TLS 的 TCP")
                     } footer: {
-                        Text("Enter a single node, not a subscription URL. Use the certificate name for SNI if different from the server. Settings are saved in this iPhone’s Keychain. Turning off the proxy keeps the saved node.")
+                        Text("请填写单个节点，不要填写订阅地址。若证书名与服务器不同，请用证书名作为 SNI。设置保存在本机钥匙串中，关闭代理会保留已保存的节点。")
                     }
                     .privacySensitive()
                     .textInputAutocapitalization(.never)
@@ -114,33 +115,33 @@ struct TrojanSettings: View {
                         if let testing {
                             HStack {
                                 ProgressView()
-                                Button("Cancel test") { testing.cancel() }
+                                Button("取消测试") { testing.cancel() }
                             }
                         } else {
-                            Button("Test connection") { test() }
+                            Button("测试连接") { test() }
                         }
                     } footer: {
-                        Text("Tests the entered settings without saving or sending account credentials. Any HTTP status indicates an HTTPS response, not account access or a working voice session.")
+                        Text("使用所填设置测试，不会保存或发送账号凭据。收到 HTTP 状态码只代表 HTTPS 有响应，无法证明账号权限或语音会话可用。")
                     }
                 }
             }
             if !feedback.isEmpty { Section { Text(feedback).font(.footnote) } }
             if hasSavedNode || loadFailed {
-                Button("Remove saved node", role: .destructive) { confirmingRemoval = true }
+                Button("移除已保存的节点", role: .destructive) { confirmingRemoval = true }
                     .disabled(testing != nil)
             }
         }
-        .navigationTitle("Automatic proxy")
+        .navigationTitle("自动代理")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .confirmationAction) {
-                Button("Save") { save() }
+                Button("保存") { save() }
                     .disabled(!didLoad || loadFailed || testing != nil)
             }
         }
-        .confirmationDialog("Remove the saved Trojan node and return to system networking?",
+        .confirmationDialog("移除已保存的 Trojan 节点并恢复系统网络？",
                             isPresented: $confirmingRemoval, titleVisibility: .visible) {
-            Button("Remove node", role: .destructive) {
+            Button("移除节点", role: .destructive) {
                 do {
                     try TrojanVault.clear()
                     UserDefaults.standard.set(false, forKey: TrojanVault.enabledKey)

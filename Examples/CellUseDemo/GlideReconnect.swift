@@ -1,3 +1,4 @@
+// SkyPhone 中文版：修改界面文字与本机提示。
 import Foundation
 import DeviceHubFFI
 import DeviceHubCore
@@ -19,12 +20,12 @@ enum DiscoveryIssue: String, Error {
 
     var guidance: String {
         switch self {
-        case .vpnDisconnected: "The local connection was interrupted. Try again to reconnect SkyPhone."
-        case .localNetworkDenied: "Allow Local Network for SkyPhone in Settings, then return and try again."
-        case .verificationRejected: "Your iPhone rejected the saved pairing. Pair again in Developer Mode."
-        case .verificationFailed: "SkyPhone found your iPhone but couldn’t verify the connection. Keep it unlocked with Wi-Fi on and try again."
-        case .browserStopped: "Device discovery stopped. Keep SkyPhone open and try again to restart discovery."
-        case .noResponse: "Your paired iPhone didn’t respond to discovery. Check Wi-Fi and Developer Mode, then try again. If you removed SkyPhone in Developer Mode, pair again."
+        case .vpnDisconnected: "本地连接中断。请重试以重新连接 SkyPhone。"
+        case .localNetworkDenied: "请在设置中允许 SkyPhone 访问本地网络，返回后重试。"
+        case .verificationRejected: "iPhone 拒绝了已保存的配对。请在开发者模式中重新配对。"
+        case .verificationFailed: "已发现 iPhone，但未能验证连接。请保持解锁并连接 Wi-Fi 后重试。"
+        case .browserStopped: "设备查找已停止。保持 SkyPhone 打开并重试。"
+        case .noResponse: "已配对的 iPhone 未响应。请检查 Wi-Fi 和开发者模式后重试。如果已移除配对，请重新配对。"
         }
     }
 }
@@ -42,39 +43,39 @@ enum HomeReconnect: Equatable {
 
     var title: String {
         switch self {
-        case .routeChanged: "VPN connection changed"
-        case .connection: "Phone control unavailable"
-        case .screen: "Screen didn’t update"
-        case .touch: "Touch isn’t ready"
+        case .routeChanged: "VPN 连接已更改"
+        case .connection: "手机控制不可用"
+        case .screen: "画面未更新"
+        case .touch: "触控尚未就绪"
         }
     }
 
     var detail: String {
         switch self {
-        case .routeChanged: "SkyPhone lost its local connection. Reconnect to check if your current VPN works with SkyPhone."
-        case .connection: "Keep this iPhone unlocked. SkyPhone will check the local connection and use your saved pairing."
-        case .screen: "SkyPhone connected but didn’t get a fresh screen image. Keep this iPhone unlocked and reconnect."
-        case .touch: "SkyPhone could see your screen, but touch controls weren’t ready. Unlock this iPhone and reconnect."
+        case .routeChanged: "本地连接已断开，请重新连接以检查当前 VPN 是否兼容。"
+        case .connection: "请保持 iPhone 解锁。SkyPhone 会检查本地连接并使用已保存的配对。"
+        case .screen: "已连接，但未获取新画面。请保持 iPhone 解锁并重新连接。"
+        case .touch: "能读取画面，但触控尚未就绪。请解锁 iPhone 后重新连接。"
         }
     }
 }
 
 enum PhoneCheck: String {
-    case discovery = "Finding your paired iPhone"
-    case connection = "Connecting to your paired iPhone"
-    case firstFrame = "Waiting for the first screen image"
-    case freshFrame = "Waiting for a fresh screen image"
-    case touch = "Waiting for touch controls"
-    case controls = "Checking screen layout and controls"
+    case discovery = "正在查找已配对的 iPhone"
+    case connection = "正在连接已配对的 iPhone"
+    case firstFrame = "等待第一帧画面"
+    case freshFrame = "等待新画面"
+    case touch = "等待触控就绪"
+    case controls = "正在检查屏幕布局和控制"
 
     var recovery: String {
         switch self {
         case .discovery, .connection:
-            "Keep Wi-Fi on, check Local Network access in Settings and make sure SkyPhone’s VPN is connected."
+            "请保持 Wi-Fi 开启，检查本地网络权限，并确认提供本机路由的 VPN 已连接。"
         case .firstFrame, .freshFrame:
-            "Keep your iPhone unlocked and tap Try again. If this keeps happening, restart your iPhone. Screen sharing comes later."
+            "请保持 iPhone 解锁并点「重试」。若仍失败，请重启 iPhone。稍后才会开始共享屏幕。"
         case .touch, .controls:
-            "Unlock your iPhone and check that Developer Mode is on. If controls still don’t respond, restart your iPhone."
+            "请解锁 iPhone，确认已开启开发者模式。若仍无响应，请重启 iPhone。"
         }
     }
 }
@@ -130,34 +131,34 @@ enum PreparationStep: UInt8 {
 
     var activity: String {
         switch self {
-        case .connecting: "Connecting to your iPhone"
-        case .checking: "Checking the developer image"
-        case .download: "Downloading the developer image"
-        case .verify: "Verifying the download"
-        case .identifiers: "Reading device information"
-        case .signing: "Requesting Apple’s signature"
-        case .transfer: "Installing the signed image"
-        case .confirm: "Confirming installation"
-        case .controls: "Checking screen and touch controls"
+        case .connecting: "正在连接 iPhone"
+        case .checking: "正在检查开发者映像"
+        case .download: "正在下载开发者映像"
+        case .verify: "正在验证下载文件"
+        case .identifiers: "正在读取设备信息"
+        case .signing: "正在向 Apple 请求签名"
+        case .transfer: "正在安装已签名的映像"
+        case .confirm: "正在确认安装"
+        case .controls: "正在检查屏幕和触控"
         }
     }
 
     var recovery: String {
         switch self {
         case .connecting:
-            "Keep Wi-Fi on and this iPhone unlocked. Allow Local Network access for SkyPhone in Settings, then retry."
+            "请保持 Wi-Fi 开启、手机解锁，在设置中允许 SkyPhone 访问本地网络后重试。"
         case .checking, .identifiers:
-            "Keep this iPhone unlocked with Wi-Fi on. Check that Developer Mode is still on, then retry."
+            "请保持 iPhone 解锁、Wi-Fi 开启，确认开发者模式仍然开启后重试。"
         case .download:
-            "SkyPhone couldn’t download all the files. Try another Wi-Fi network or a hotspot."
+            "未能下载全部文件。请换用其他 Wi-Fi 或热点。"
         case .verify:
-            "SkyPhone couldn’t verify the files and stopped before installation. Try another network or check for a SkyPhone update."
+            "无法验证文件，已停止安装。请切换网络或检查更新。"
         case .signing:
-            "SkyPhone couldn’t get a signature from Apple. Try another network or retry later."
+            "无法从 Apple 获取签名，请切换网络或稍后重试。"
         case .transfer, .confirm:
-            "Keep this iPhone unlocked and SkyPhone open. Retry to check whether the image installed before downloading again."
+            "请保持 iPhone 解锁并打开 SkyPhone。重试时会先检查映像是否已安装。"
         case .controls:
-            "Keep this iPhone unlocked and retry. If controls still don’t respond, restart your iPhone and try again."
+            "请保持 iPhone 解锁后重试。若控制仍无响应，重启手机再试。"
         }
     }
 }
@@ -329,7 +330,7 @@ enum PreparationStep: UInt8 {
         // Preserve historical event names for saved first-frame recoveries.
         func retryEvent(_ stage: PhoneCheck, recovered: Bool) -> String {
             let gate = stage == .connection ? "connection" : "firstFrame"
-            return (savedPairing ? "" : "newPairing_") + gate + (recovered ? "Recovered" : "SecureRetry")
+            return (savedPairing ? "" : "newPairing_") + gate + (recovered ? "已恢复" : "SecureRetry")
         }
         var requested = false
         var previous: PreparationStep?

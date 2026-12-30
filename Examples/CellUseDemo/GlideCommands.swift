@@ -1,3 +1,4 @@
+// SkyPhone 中文版：修改界面文字与本机提示。
 import Foundation
 import CellUse
 
@@ -76,7 +77,7 @@ struct GlideCursor {
     // without movement. Keep a physical contact down across those messages.
     mutating func contact(_ command: [String:Any]) throws -> [PhoneInputEvent]? {
         let kind = command["type"] as? String
-        let invalid = GlideError("Invalid touch sequence.")
+        let invalid = GlideError("触控序列无效。")
         func point(_ x: Double?, _ y: Double?) throws -> CGPoint {
             guard let x, let y, (0..<1).contains(x/Double(width)),
                   (0..<1).contains(y/Double(height)) else { throw invalid }
@@ -115,7 +116,7 @@ struct GlideCursor {
         let action = PhoneAction.swipe(fromX:from.x/Double(width),fromY:from.y/Double(height),
             toX:to.x/Double(width),toY:to.y/Double(height),duration:0.35)
         guard action.inputValidationError == nil else {
-            throw GlideError("Invalid swipe.")
+            throw GlideError("滑动无效。")
         }
         return action
     }
@@ -123,7 +124,7 @@ struct GlideCursor {
     mutating func decode(_ command: [String:Any]) throws -> PhoneAction? {
         let target = scrollTarget
         scrollTarget = nil
-        let invalid = GlideError("Unsupported control request")
+        let invalid = GlideError("不支持此控制请求")
         func axis(_ value: Any?, _ previous: Double?, _ limit: Int) throws -> Double? {
             guard let value else { return previous }
             let axis = value as? [String:Any]

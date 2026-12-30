@@ -1,3 +1,4 @@
+// SkyPhone 中文版：修改界面文字与本机提示。
 import Foundation
 
 // Keep timings, app build and fixed categories only. No command payloads or message text.
@@ -19,13 +20,13 @@ struct GlideReport: Codable, Sendable {
             let reason: String
             switch self {
             case .rate_limit_exceeded, .rate_limit_error:
-                reason = "ChatGPT is rate limiting this session."
+                reason = "当前会话受到 ChatGPT 限流。"
             case .usage_limit_reached, .insufficient_quota:
-                reason = "ChatGPT reported a usage limit."
+                reason = "已达到 ChatGPT 用量上限。"
             default:
-                return "The service returned an error. Check the last action before starting again."
+                return "服务返回错误，再次开始前请核对上一步操作。"
             }
-            return reason + (afterAction ? " Check the last action before trying again later." : " Try again later.")
+            return reason + (afterAction ? "请检查上一步操作，稍后重试。" : "请稍后重试。")
         }
     }
     enum Kind: String, Codable {
@@ -50,19 +51,19 @@ struct GlideReport: Codable, Sendable {
         case foregroundUniversal, backgroundUniversal
         var label: String {
             switch self {
-            case .alarmShortcut: "Alarm shortcut"
-            case .paired: "Paired launch accepted"
-            case .serviceUnavailable: "App service unavailable"
-            case .launchRejected: "App service declined or couldn’t confirm the launch"
-            case .launchTimeout: "App service timed out"
-            case .launchExpired: "Launch request expired"
-            case .appNotMatched: "No unique installed app matched the name"
-            case .foreground: "Foreground · registered link"
-            case .background: "Background · registered link"
-            case .foregroundUnknown: "Foreground · unrecognized link"
-            case .backgroundUnknown: "Background · unrecognized link"
-            case .foregroundUniversal: "Foreground · universal link fallback"
-            case .backgroundUniversal: "Background · universal link fallback"
+            case .alarmShortcut: "闹钟快捷操作"
+            case .paired: "已接受配对启动请求"
+            case .serviceUnavailable: "应用服务不可用"
+            case .launchRejected: "应用服务拒绝或无法确认启动"
+            case .launchTimeout: "应用服务超时"
+            case .launchExpired: "启动请求已过期"
+            case .appNotMatched: "未找到唯一匹配的已安装应用"
+            case .foreground: "前台 · 已注册链接"
+            case .background: "后台 · 已注册链接"
+            case .foregroundUnknown: "前台 · 未识别的链接"
+            case .backgroundUnknown: "后台 · 未识别的链接"
+            case .foregroundUniversal: "前台 · 备用通用链接"
+            case .backgroundUniversal: "后台 · 备用通用链接"
             }
         }
     }
@@ -133,7 +134,7 @@ struct GlideReport: Codable, Sendable {
         // the original receipt and historical records intact.
         var resultLabel: String {
             if kind == .launch, result == .deliveryFailed, link?.needsVerification == true, screenMs != nil {
-                return "Screen changed · App not verified"
+                return "画面已变化，应用未验证"
             }
             return result.rawValue
         }
@@ -324,7 +325,7 @@ struct GlideReport: Codable, Sendable {
         do {
             try fs.copyItem(at:file,to:path)
             for older in archives.dropFirst(19) { try fs.removeItem(at:older) }
-        } catch { print("Could not archive the previous run.") }
+        } catch { print("无法归档上次会话。") }
     }
     func delete() throws {
         usageTask?.cancel()
@@ -563,7 +564,7 @@ private final class DiagnosticsStore: @unchecked Sendable {
         } catch {
             directoryPrepared = false
             // A storage failure must never interrupt phone control.
-            print("Glide could not save local diagnostics.")
+            print("无法保存本机诊断记录。")
         }
     }
 }

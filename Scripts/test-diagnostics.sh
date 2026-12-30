@@ -1,4 +1,5 @@
 #!/bin/bash
+# SkyPhone 中文版：校验界面中的简体中文提示。
 set -eu
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
@@ -120,12 +121,12 @@ import Foundation
         for key in ["rate_limit_exceeded", "rate_limit_error"] {
             d.serviceError(["error":["code":key, "message":"SECRET"]],arrival:now)
             precondition(d.terminalServiceCode(for:.serviceError)?.rawValue == key)
-            precondition(d.lastServiceCode.message(afterAction:false) == "ChatGPT is rate limiting this session. Try again later.")
-            precondition(d.lastServiceCode.message(afterAction:true).contains("Check the last action"))
+            precondition(d.lastServiceCode.message(afterAction:false) == "当前会话受到 ChatGPT 限流。请稍后重试。")
+            precondition(d.lastServiceCode.message(afterAction:true).contains("检查上一步操作"))
             precondition(d.terminalServiceCode(for:.stopped) == nil && d.terminalServiceCode(for:.connectionFailed) == nil)
         }
         d.serviceError(["error":["code":"insufficient_quota","type":"rate_limit_error"]],arrival:now)
-        precondition(d.lastServiceCode.message(afterAction:false).contains("usage limit"))
+        precondition(d.lastServiceCode.message(afterAction:false).contains("用量上限"))
         d.start(at:now)
         precondition(d.lastServiceCode == .unclassified)
         d.record(.launch,.deliveryFailed,since:now,link:.background)
@@ -144,7 +145,7 @@ import Foundation
         let timed = d.load()!.actions[0]
         precondition(timed.pickupMs == 2 && timed.serviceMs == 2500 && timed.screenMs == 750)
         precondition(timed.link?.blocksRepeat == false && timed.link?.needsVerification == true)
-        precondition(timed.resultLabel == "Screen changed · App not verified")
+        precondition(timed.resultLabel == "画面已变化，应用未验证")
         precondition(routes[0].resultLabel == "deliveryFailed")
         precondition(GlideReport.PressForm(["key":"Backspace"]) == .backwardDelete)
         precondition(GlideReport.PressForm(["key":"Delete"]) == .forwardDelete)

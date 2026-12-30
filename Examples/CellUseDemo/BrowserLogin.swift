@@ -1,3 +1,4 @@
+// SkyPhone 中文版：修改界面文字与本机提示。
 import Foundation
 import Network
 import CryptoKit
@@ -46,7 +47,7 @@ import CryptoKit
             let opened = browser.open(url) { [weak self] cancelled in
                 guard let self, !self.finished else { return }
                 if cancelled { self.events.continuation.finish(throwing: CancellationError()) }
-                else { self.events.continuation.finish(throwing: GlideError("Browser sign-in interrupted. Try the code option.")) }
+                else { self.events.continuation.finish(throwing: GlideError("浏览器登录中断，请改用验证码登录。")) }
             }
             // Never reopen login after an explicit cancellation.
             if !opened { fallback(url) }
@@ -56,7 +57,7 @@ import CryptoKit
     func wait(onReady:@escaping @MainActor () -> Void) async throws -> String {
         let timeout = Task {
             try await Task.sleep(for:.seconds(300))
-            events.continuation.finish(throwing:GlideError("Sign-in timed out. Try again."))
+            events.continuation.finish(throwing:GlideError("登录超时，请重试。"))
         }
         defer {
             finished = true
@@ -72,7 +73,7 @@ import CryptoKit
                 switch status {
                 case .ready: onReady()
                 case .failed, .waiting:
-                    self.events.continuation.finish(throwing:GlideError("Browser sign-in unavailable. Try the code option."))
+                    self.events.continuation.finish(throwing:GlideError("无法通过浏览器登录，请改用验证码。"))
                 default: break
                 }
             }
@@ -112,7 +113,7 @@ import CryptoKit
                 let response = "HTTP/1.1 200 OK\r\nCache-Control: no-store\r\nReferrer-Policy: no-referrer\r\nContent-Type: text/plain\r\nConnection: close\r\n\r\nReturn to SkyPhone to finish."
                 connection.send(content:Data(response.utf8),completion:.contentProcessed { _ in connection.cancel() })
                 if let code, !code.isEmpty { self.events.continuation.yield(code) }
-                else { self.events.continuation.finish(throwing:GlideError("Sign-in wasn’t approved.")) }
+                else { self.events.continuation.finish(throwing:GlideError("登录未获批准。")) }
             }
         }
     }

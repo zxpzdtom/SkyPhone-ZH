@@ -84,6 +84,20 @@ public final class CellUseTunnelController {
         _ = try await renewStalledRoute(until: .now.advanced(by: .seconds(8)), eligible: eligible)
     }
 
+    /// SkyPhone 中文版：只验证现有回环，不读取或安装系统 VPN 描述文件。
+    public func connectExternalOnly() async throws {
+        guard !busy else { throw TunnelError.operationInProgress }
+        busy = true
+        cancelled = false
+        defer { busy = false }
+        forgetRoute()
+        sharedRoute = nil
+        let verified = await ExistingLocalRoute.verify()
+        try checkCancellation()
+        guard let verified else { throw TunnelError.connectionTimedOut }
+        sharedRoute = verified
+    }
+
     /// Saves the profile (iOS can ask for consent), starts it, and waits for connected.
     /// The timeout covers tunnel startup, not time spent in the system consent dialog.
     public func connect(configuration: TunnelConfiguration = .standard,

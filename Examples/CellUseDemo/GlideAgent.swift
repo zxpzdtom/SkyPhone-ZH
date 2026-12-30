@@ -1,3 +1,4 @@
+// SkyPhone 中文版：修改界面文字与本机提示。
 import Foundation
 import CellUse
 
@@ -53,7 +54,7 @@ actor GlideAgent: PhoneAgent {
     func nextAction(for observation: PhoneObservation) async throws -> PhoneDecision {
         do {
             guard observation.acceptedInputCount < 3 else {
-                await update("Three actions reached. Check the result.")
+                await update("已执行三次操作，请检查结果。")
                 return PhoneDecision(observation: observation, action: .finish)
             }
             let prompt = """
@@ -91,11 +92,11 @@ actor GlideAgent: PhoneAgent {
                   let json = parts.first?["text"] as? String else { throw Failure.invalid }
             let action = try JSONDecoder().decode(Reply.self, from: Data(json.utf8)).validated()
             history.append(json)
-            await update(action == .finish ? "Model stopped. Check the result." : "Requested " + action.kind)
+            await update(action == .finish ? "模型已停止，请检查结果。" : "已请求 " + action.kind)
             return PhoneDecision(observation: observation, action: action)
         } catch {
-            if case Failure.http(let code) = error { await update("API error \(code). Check key and billing.") }
-            else { await update("Vision stopped. Check the connection or try a simpler task.") }
+            if case Failure.http(let code) = error { await update("API 错误 \(code)，请检查密钥和账单。") }
+            else { await update("视觉识别已停止。请检查连接或尝试更简单的任务。") }
             throw error
         }
     }

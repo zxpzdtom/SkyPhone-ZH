@@ -1,3 +1,4 @@
+// SkyPhone 中文版：修改界面文字与本机提示。
 // Adapted from Mobile Dive 8fcd2f3 SessionNotices (Apache-2.0).
 // Copyright 2026 PallavAg. Modified to require a matching SkyPhone request token.
 import UserNotifications
@@ -12,13 +13,13 @@ import UserNotifications
         super.init()
         let center = UNUserNotificationCenter.current()
         center.delegate = self
-        let reply = UNTextInputNotificationAction(identifier:"reply", title:"Reply", options:.authenticationRequired,
-            textInputButtonTitle:"Send", textInputPlaceholder:"Reply to SkyPhone")
+        let reply = UNTextInputNotificationAction(identifier:"reply", title:"回复", options:.authenticationRequired,
+            textInputButtonTitle:"发送", textInputPlaceholder:"回复 SkyPhone")
         center.setNotificationCategories([
             UNNotificationCategory(identifier:Self.reply, actions:[reply], intentIdentifiers:[]),
             UNNotificationCategory(identifier:Self.prompt, actions:[
-                UNNotificationAction(identifier:"deny", title:"Don’t Allow", options:.destructive),
-                UNNotificationAction(identifier:"allow", title:"Allow", options:.authenticationRequired)
+                UNNotificationAction(identifier:"deny", title:"不允许", options:.destructive),
+                UNNotificationAction(identifier:"allow", title:"允许", options:.authenticationRequired)
             ], intentIdentifiers:[])
         ])
     }

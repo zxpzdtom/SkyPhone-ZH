@@ -1,3 +1,15 @@
+// SkyPhone 中文版：模拟器没有 ScreenCaptureKit。仅允许浏览和试听，真实会话明确失败。
+#if targetEnvironment(simulator)
+import Foundation
+@MainActor final class LiveDisplayCapture {
+    var usable: Bool { false }
+    func open(foreground: @escaping () -> Bool, deliver: @escaping (CapturedPixels, Date) -> Void, onGap: @escaping () -> Void, fail: @escaping (GlideReport.End) -> Void) async throws {
+        fail(.sharingUnavailable)
+        throw CancellationError()
+    }
+    func close() {}
+}
+#else
 import UIKit
 import os
 import CoreImage
@@ -166,3 +178,5 @@ private final class LiveDisplayOutput: NSObject, SCStreamOutput, SCStreamDelegat
         }
     }
 }
+
+#endif

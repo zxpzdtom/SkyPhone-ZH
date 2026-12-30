@@ -1,3 +1,4 @@
+// SkyPhone 中文版：修改界面文字与本机提示。
 import Foundation
 
 /// One presentation of the setup sheet. Only fixed labels cross the analytics boundary.
@@ -12,13 +13,13 @@ final class SetupJourney {
         var guidance: String {
             switch self {
             case .verifyingPairing, .openingTunnel:
-                "Your pairing is saved. SkyPhone couldn’t finish opening the secure connection. Keep Wi-Fi on, unlock this iPhone and tap Try again."
+                "配对已保存，安全连接未能建立。请保持 Wi-Fi 开启，解锁 iPhone 并点「重试」。"
             case .discoveringServices, .preparingDeveloperServices:
-                "Your pairing is saved. SkyPhone couldn’t start the developer services. Keep this iPhone unlocked and tap Try again."
+                "配对已保存，无法启动开发者服务。请保持 iPhone 解锁并点「重试」。"
             case .capturingScreenshot, .startingDisplay, .ready:
-                "Your pairing is saved. Screen and touch setup stopped before the first image arrived. Unlock this iPhone and tap Try again."
+                "配对已保存，首帧到达前屏幕与触控设置已中止。请解锁 iPhone 并点「重试」。"
             case .unknown:
-                "Your pairing is saved. Phone control stopped before the first image arrived. Keep Wi-Fi on, unlock this iPhone and tap Try again."
+                "配对已保存，首帧到达前手机控制已中止。请保持 Wi-Fi 开启，解锁后点「重试」。"
             }
         }
     }
@@ -148,11 +149,11 @@ final class SetupJourney {
         var verificationHint: (title: String, detail: String) {
             switch path {
             case .unavailable:
-                ("Join a Wi-Fi network", "Your pairing is saved. In Settings → Wi-Fi, join a network. Return to SkyPhone and tap Try again.")
+                ("加入 Wi-Fi 网络", "配对已保存。在「设置 → Wi-Fi」中加入网络，然后回到 SkyPhone 点「重试」。")
             case .unknown:
-                ("Check Wi-Fi", "Your pairing is saved. Check that you’re connected to a Wi-Fi network, then tap Try again.")
+                ("检查 Wi-Fi", "配对已保存。请确认已连接 Wi-Fi 网络，再点「重试」。")
             case .available:
-                ("Try your saved pairing", "Wi-Fi is connected. Keep your iPhone unlocked and tap Try again.")
+                ("尝试已保存的配对", "Wi-Fi 已连接。请保持 iPhone 解锁并点「重试」。")
             }
         }
 
